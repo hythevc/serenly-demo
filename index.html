@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Serenly: Personality Dating App — Serious Relationships, No Ghosting</title>
-<meta name="description" content="Serenly is a personality dating app that matches on 2,005 questions and 47 traits, verifies everyone before chat, and bans ghosting by design. Serious relationships. No swiping. No 'hey'.">
+<meta name="description" content="Serenly is a personality dating app that matches on 2,005 questions and 47 traits, explains every match percentage, verifies everyone before chat, and bans ghosting by design. Serious relationships. No 'hey'.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2a65a'/%3E%3Cstop offset='1' stop-color='%23e4577a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235C2447'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23FAF5F1'/%3E%3C/svg%3E">
 </head>
 <body>
 
@@ -23,20 +23,19 @@
     <a href="#plus">Serenly Plus</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a class="btn btn-small btn-primary" href="#demo">Try the demo</a>
+  <a class="btn btn-dark btn-small" href="#demo">Try the demo</a>
 </header>
 
 <main id="top">
 
   <!-- ============ HERO ============ -->
   <section class="hero">
-    <div class="hero-glow" aria-hidden="true"></div>
     <p class="eyebrow reveal">Personality-first dating &middot; Verified &middot; No ghosting</p>
     <h1 class="reveal">Dating that knows you<br><em>before</em> it shows you.</h1>
     <p class="hero-sub reveal">Serenly matches on who you actually are — a 2,005-question personality engine, 47 measured traits, and a match percentage that explains itself. Built for serious relationships, not swiping.</p>
     <div class="hero-cta reveal">
-      <a class="btn btn-primary btn-large" href="#demo">Try the live demo</a>
-      <a class="btn btn-ghost btn-large" href="#how">How it works</a>
+      <a class="btn btn-dark btn-large" href="#demo">Try the live demo</a>
+      <a class="btn btn-outline btn-large" href="#how">How it works</a>
     </div>
     <ul class="hero-stats reveal">
       <li><strong>2,005</strong><span>questions deep</span></li>
@@ -50,7 +49,7 @@
   <section class="section" id="how">
     <p class="eyebrow reveal">How it works</p>
     <h2 class="reveal">Depth, metered intelligently</h2>
-    <p class="section-sub reveal">A 2,000-question engine sounds like homework. Serenly meters it like a game: a short starter quiz, then depth that grows only when you want it — and every answer visibly sharpens your matches.</p>
+    <p class="section-sub reveal">A 2,000-question engine sounds like homework. Serenly meters it like the best onboarding in the category: one question per screen, and every answer visibly sharpens your matches while you take it.</p>
     <div class="cards">
       <article class="card reveal">
         <div class="card-num">01</div>
@@ -76,7 +75,7 @@
   </section>
 
   <!-- ============ EXPLAINED MATCH ============ -->
-  <section class="section section-alt" id="match">
+  <section class="section section-blush" id="match">
     <div class="split">
       <div class="reveal">
         <p class="eyebrow">Explained matches</p>
@@ -103,115 +102,239 @@
   <section class="section" id="demo">
     <p class="eyebrow reveal">Live concept demo</p>
     <h2 class="reveal">Try the first four minutes</h2>
-    <p class="section-sub reveal">This is the real Serenly flow, compressed: starter quiz, explained match, verification, first conversation. Sample profile, fictional data — the interactions are real.</p>
+    <p class="section-sub reveal">The real Serenly flow, compressed: sign-up, starter quiz, photos, discovery, an explained match, verification, first conversation. Sample profiles, fictional data — the interactions are real.</p>
 
     <div class="phone reveal" id="phone">
-      <div class="phone-notch" aria-hidden="true"></div>
+      <div class="phone-status" aria-hidden="true"><span>9:41</span><span class="ps-icons"><i></i><i></i><i></i></span></div>
 
-      <!-- Screen 1: Quiz -->
-      <section class="screen is-active" id="screen-quiz" aria-label="Starter quiz">
-        <div class="app-top">
-          <span class="app-logo"><span class="logo-mark sm" aria-hidden="true"></span> Serenly</span>
-          <span class="app-step" id="quizStepLabel">Question 1 of 6</span>
+      <!-- Screen 1: Splash -->
+      <section class="screen is-active" id="screen-splash" aria-label="Welcome">
+        <div class="splash">
+          <span class="logo-mark lg" aria-hidden="true"></span>
+          <h3 class="splash-brand">Serenly</h3>
+          <p class="splash-tag">Dating that knows you<br><em>before</em> it shows you.</p>
+          <p class="splash-sub">Personality-first. Verified. Built for people who mean it.</p>
         </div>
-        <div class="accuracy">
-          <div class="accuracy-head"><span>Match accuracy</span><strong id="accuracyPct">38%</strong></div>
-          <div class="meter"><i id="accuracyBar"></i></div>
-          <p class="accuracy-note" id="accuracyNote">Answer to sharpen your matches.</p>
+        <div class="cta-dock">
+          <button class="btn btn-dark btn-block" id="splashCreate">Create account</button>
+          <button class="btn btn-text btn-block" id="splashSignin">Sign in</button>
+          <p class="fine-print">By continuing you agree to be kind, be honest, and never open with &ldquo;hey&rdquo;.</p>
         </div>
-        <div class="trait-panel" id="traitPanel" aria-label="Your traits so far"></div>
-        <div class="quiz-body">
-          <h3 class="quiz-q" id="quizQuestion"></h3>
-          <div class="quiz-options" id="quizOptions"></div>
-        </div>
-        <p class="screen-foot">One question per screen. Skip any of them in the full app.</p>
       </section>
 
-      <!-- Screen 2: Match -->
-      <section class="screen" id="screen-match" aria-label="Your match">
-        <div class="app-top">
-          <span class="app-logo"><span class="logo-mark sm" aria-hidden="true"></span> Serenly</span>
-          <span class="app-step">Today's top match</span>
+      <!-- Screen 2a: Phone -->
+      <section class="screen" id="screen-phone" aria-label="Phone number">
+        <div class="scr-top">
+          <button class="icon-btn" id="phoneBack" aria-label="Back">&#8249;</button>
+          <span class="counter-pill">Step 1 of 4</span>
         </div>
-        <div class="profile-card">
-          <div class="profile-photo" aria-hidden="true">
-            <svg viewBox="0 0 200 200" role="img" aria-label="Illustrated portrait of Maya">
-              <defs>
-                <linearGradient id="phg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#3a2b52"/><stop offset="1" stop-color="#6d3b5e"/>
-                </linearGradient>
-                <linearGradient id="phg2" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#f2a65a"/><stop offset="1" stop-color="#e4577a"/>
-                </linearGradient>
-              </defs>
-              <rect width="200" height="200" fill="url(#phg)"/>
-              <circle cx="100" cy="82" r="34" fill="url(#phg2)" opacity="0.9"/>
-              <path d="M38 200c6-38 30-56 62-56s56 18 62 56z" fill="url(#phg2)" opacity="0.65"/>
-              <circle cx="156" cy="40" r="16" fill="#f7ead9" opacity="0.16"/>
-              <circle cx="34" cy="150" r="22" fill="#f7ead9" opacity="0.08"/>
-            </svg>
-            <span class="match-badge">94% match</span>
-          </div>
-          <div class="profile-body">
-            <h3 class="profile-name">Maya, 29 <span class="verified-badge" id="matchVerifiedBadge" hidden>&#10003; Verified</span></h3>
-            <p class="profile-meta">Product designer &middot; London &middot; Looking for a life partner</p>
-            <div class="why-box">
-              <h4>Why you match</h4>
-              <ul id="sharedTraits"></ul>
-              <p class="watch-out" id="watchOut"></p>
-              <p class="based-on">Based on <strong>212 shared questions</strong> &middot; accuracy <strong id="finalAccuracy">92%</strong></p>
+        <h3 class="serif-h">What's your number?</h3>
+        <p class="body-copy">We'll text you a 6-digit code. Your number stays private — nobody on Serenly ever sees it.</p>
+        <div class="field-row">
+          <span class="country-chip">+44 &#9662;</span>
+          <input class="field" id="phoneInput" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07123 456 789" aria-label="Mobile number">
+        </div>
+        <p class="hint">Demo: any number works.</p>
+        <div class="cta-dock">
+          <button class="btn btn-dark btn-block" id="phoneNext" disabled>Continue</button>
+        </div>
+      </section>
+
+      <!-- Screen 2b: Code -->
+      <section class="screen" id="screen-code" aria-label="Verification code">
+        <div class="scr-top">
+          <button class="icon-btn" id="codeBack" aria-label="Back">&#8249;</button>
+          <span class="counter-pill" id="codeCounter">Next 0/6</span>
+        </div>
+        <h3 class="serif-h">Enter your code</h3>
+        <p class="body-copy">Sent to <strong id="codeSentTo">your phone</strong>. Six digits, no password to remember, ever.</p>
+        <div class="code-row" id="codeBoxes">
+          <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1">
+          <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+          <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+          <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+          <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+        </div>
+        <p class="hint">Demo: any 6 digits. <a href="#" id="codeResend">Resend code</a></p>
+        <div class="cta-dock">
+          <button class="btn btn-dark btn-block" id="codeNext" disabled>Verify</button>
+        </div>
+      </section>
+
+      <!-- Screen 3: Starter quiz -->
+      <section class="screen" id="screen-quiz" aria-label="Starter quiz">
+        <div class="scr-top">
+          <button class="icon-btn" id="quizBack" aria-label="Back">&#8249;</button>
+          <span class="counter-pill" id="quizCounter">Question 1 of 6</span>
+        </div>
+        <div class="seg-progress" id="quizSegs" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <h3 class="serif-h quiz-q" id="quizQuestion"></h3>
+        <div class="opt-list" id="quizOptions"></div>
+        <div class="trait-card">
+          <div class="accuracy-head"><span>Match accuracy</span><strong id="accPct">38%</strong></div>
+          <div class="meter"><i id="accBar"></i></div>
+          <p class="accuracy-note" id="accNote">Answer to sharpen your matches.</p>
+          <div id="traitBars"></div>
+        </div>
+        <div class="cta-dock">
+          <button class="btn btn-dark btn-block" id="quizNext" disabled>Next</button>
+          <p class="fine-print">One question per screen. Skip any of them in the full app.</p>
+        </div>
+      </section>
+
+      <!-- Screen 4: Photos -->
+      <section class="screen" id="screen-photos" aria-label="Add photos">
+        <div class="scr-top">
+          <button class="icon-btn" id="photosBack" aria-label="Back">&#8249;</button>
+          <span class="counter-pill" id="photosCounter">0 of 6 added</span>
+        </div>
+        <h3 class="serif-h">Add your photos</h3>
+        <p class="body-copy">Six spots, faces first. Clear faces verify faster — and verified profiles get shown first.</p>
+        <div class="photo-grid" id="photoGrid"></div>
+        <p class="hint" id="photosHint">Demo: tap tiles to add photos. You need at least 3 to continue.</p>
+        <div class="cta-dock">
+          <button class="btn btn-dark btn-block" id="photosNext" disabled>Continue</button>
+        </div>
+      </section>
+
+      <!-- Screen 5: Discovery -->
+      <section class="screen" id="screen-discovery" aria-label="Discovery">
+        <div class="scr-top">
+          <span class="app-logo"><span class="logo-mark sm" aria-hidden="true"></span> Serenly</span>
+          <span class="counter-pill">Today's batch</span>
+        </div>
+        <div class="chip-row" aria-hidden="true">
+          <span class="chip is-on">For you</span><span class="chip">Verified only</span><span class="chip">Near me</span><span class="chip">Life partner</span>
+        </div>
+        <div class="disc-scroll" id="discScroll">
+          <div class="disc-photo">
+            <div class="disc-art" id="discArtMaya">
+              <svg viewBox="0 0 300 360" role="img" aria-label="Illustrated portrait of Maya">
+                <defs>
+                  <linearGradient id="artM1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A4B6E"/><stop offset="1" stop-color="#5C2447"/></linearGradient>
+                  <linearGradient id="artM2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8B4A0"/><stop offset="1" stop-color="#C97B63"/></linearGradient>
+                </defs>
+                <rect width="300" height="360" fill="url(#artM1)"/>
+                <circle cx="238" cy="66" r="42" fill="#FAF5F1" opacity="0.14"/>
+                <circle cx="52" cy="300" r="58" fill="#FAF5F1" opacity="0.08"/>
+                <circle cx="150" cy="150" r="62" fill="url(#artM2)"/>
+                <path d="M52 360c10-72 52-104 98-104s88 32 98 104z" fill="url(#artM2)" opacity="0.85"/>
+              </svg>
             </div>
-            <div class="prompts" id="promptList"></div>
+            <div class="disc-art" id="discArtJonas" hidden>
+              <svg viewBox="0 0 300 360" role="img" aria-label="Illustrated portrait of Jonas">
+                <defs>
+                  <linearGradient id="artJ1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E5C5A"/><stop offset="1" stop-color="#22333B"/></linearGradient>
+                  <linearGradient id="artJ2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9C6A5"/><stop offset="1" stop-color="#A98F68"/></linearGradient>
+                </defs>
+                <rect width="300" height="360" fill="url(#artJ1)"/>
+                <circle cx="60" cy="70" r="38" fill="#FAF5F1" opacity="0.12"/>
+                <circle cx="252" cy="296" r="54" fill="#FAF5F1" opacity="0.08"/>
+                <circle cx="150" cy="150" r="62" fill="url(#artJ2)"/>
+                <path d="M52 360c10-72 52-104 98-104s88 32 98 104z" fill="url(#artJ2)" opacity="0.85"/>
+              </svg>
+            </div>
+            <div class="disc-nameplate">
+              <p class="disc-name"><span id="discName">Maya, 29</span> <span class="verified-badge">&#10003; Verified</span></p>
+              <p class="disc-meta" id="discMeta">Product designer &middot; London &middot; Looking for a life partner</p>
+            </div>
           </div>
+          <div class="common-card">
+            <p class="common-title">You have things in common</p>
+            <div class="common-chips" id="commonChips"></div>
+          </div>
+          <div id="discPrompts"></div>
+          <div class="align-card">
+            <p class="common-title">How you align</p>
+            <div id="alignBars"></div>
+          </div>
+          <p class="disc-end">A finite batch, refreshed tomorrow. Considered beats endless.</p>
         </div>
-        <button class="btn btn-primary btn-block" id="toVerifyBtn">Say hello to Maya</button>
-        <p class="screen-foot">One considered match a day. No infinite deck.</p>
+        <div class="toast" id="discToast" role="status"></div>
+        <div class="action-row">
+          <button class="act act-rewind" id="btnRewind" aria-label="Rewind">&#8634;</button>
+          <button class="act act-pass" id="btnPass" aria-label="Pass">&#10005;</button>
+          <button class="act act-star" id="btnStar" aria-label="Super like">&#9733;</button>
+          <button class="act act-like" id="btnLike" aria-label="Like">&#10084;</button>
+        </div>
       </section>
 
-      <!-- Screen 3: Verification -->
+      <!-- Screen 6: Match celebration -->
+      <section class="screen screen-match" id="screen-match" aria-label="It's a match">
+        <div class="match-scroll">
+          <p class="match-kicker">Serenly match</p>
+          <h3 class="match-h">It's a match!</h3>
+          <div class="match-portraits" aria-hidden="true">
+            <span class="mp mp-you">You</span>
+            <span class="mp mp-them" id="matchInit">M</span>
+          </div>
+          <p class="match-names" id="matchName">You and Maya</p>
+          <p class="match-pct"><strong id="matchPct">94%</strong><span id="matchBased">based on 212 shared questions</span></p>
+          <div class="why-card">
+            <h4>Why you match</h4>
+            <ul id="whyList"></ul>
+            <p class="watch-out" id="watchOut"></p>
+          </div>
+          <div id="matchPrompts"></div>
+        </div>
+        <div class="cta-dock cta-dock-dark">
+          <button class="btn btn-white btn-block" id="matchSayHello">Say hello</button>
+          <button class="btn btn-outline-light btn-block" id="matchKeep">Keep looking</button>
+        </div>
+      </section>
+
+      <!-- Screen 7: Verification -->
       <section class="screen" id="screen-verify" aria-label="Verification">
-        <div class="app-top">
-          <span class="app-logo"><span class="logo-mark sm" aria-hidden="true"></span> Serenly</span>
-          <span class="app-step">Before you chat</span>
+        <div class="scr-top">
+          <button class="icon-btn" id="verifyBack" aria-label="Back">&#8249;</button>
+          <span class="counter-pill">Before you chat</span>
         </div>
-        <div class="verify-body">
-          <div class="verify-icon" id="verifyIcon" aria-hidden="true">
-            <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3" opacity="0.35"/><path id="verifyTick" d="M20 33l8 8 16-18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="serif-h">One selfie, then you can chat</h3>
+        <p class="body-copy"><span id="verifyWho">Maya</span> verified before messaging anyone. Same rule for you — it is why conversations here start with trust.</p>
+        <div class="oval-wrap">
+          <div class="oval" id="ovalFrame">
+            <svg viewBox="0 0 120 150" aria-hidden="true">
+              <circle cx="60" cy="58" r="26" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M18 138c6-30 22-44 42-44s36 14 42 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="oval-badge" id="verifyBadge" hidden>&#10003;</span>
           </div>
-          <h3>Everyone here is verified</h3>
-          <p>Maya verified before she could message anyone. Same rule for you: one live selfie, matched to your photos. It takes about 20 seconds and it is why conversations here start with trust.</p>
-          <ul class="verify-steps">
-            <li id="vStep1">Live selfie captured</li>
-            <li id="vStep2">Face matched to profile photos</li>
-            <li id="vStep3">Verified badge added to your profile</li>
-          </ul>
-          <div class="meter verify-meter"><i id="verifyBar"></i></div>
-          <button class="btn btn-primary btn-block" id="verifyBtn">Verify me</button>
-          <button class="btn btn-ghost btn-block" id="verifyLaterBtn">Maybe later</button>
-          <p class="screen-foot" id="verifyNote">You can browse without verifying. You just cannot chat — nobody can.</p>
+          <p class="oval-status" id="ovalStatus">Centre your face in the oval</p>
+        </div>
+        <ul class="verify-steps">
+          <li id="vStep1">Live selfie captured</li>
+          <li id="vStep2">Face matched to profile photos</li>
+          <li id="vStep3">Verified badge added to your profile</li>
+        </ul>
+        <div class="cta-dock">
+          <button class="btn btn-purple btn-block" id="verifyBtn">I'm ready</button>
+          <button class="btn btn-text btn-block" id="verifyLater">Maybe later</button>
+          <p class="fine-print" id="verifyNote">You can browse without verifying. You just cannot chat — nobody can.</p>
         </div>
       </section>
 
-      <!-- Screen 4: Chat -->
-      <section class="screen" id="screen-chat" aria-label="Chat with Maya">
+      <!-- Screen 8: Chat -->
+      <section class="screen" id="screen-chat" aria-label="Chat">
         <div class="chat-top">
-          <div class="chat-avatar" aria-hidden="true">M</div>
+          <button class="icon-btn" id="chatBack" aria-label="Back">&#8249;</button>
+          <div class="chat-avatar" id="chatAvatar" aria-hidden="true">M</div>
           <div>
-            <p class="chat-name">Maya <span class="verified-badge">&#10003; Verified</span></p>
-            <p class="chat-sub">94% match &middot; <span id="chatSharedLine">you think alike</span></p>
+            <p class="chat-name"><span id="chatName">Maya</span> <span class="verified-badge">&#10003; Verified</span></p>
+            <p class="chat-sub" id="chatSub">94% match &middot; based on 212 shared questions</p>
           </div>
         </div>
-        <div class="chat-rule">
-          <strong>The Serenly rule:</strong> your first message must be unique across the whole app. &ldquo;Hey&rdquo; was taken in 2026. Say something real.
-        </div>
+        <div class="chat-context" id="chatContext">You matched on <strong>Warmth</strong> — you both chose &ldquo;tell me the long version&rdquo;.</div>
         <div class="chat-log" id="chatLog"></div>
         <div class="opener-box">
-          <p class="opener-label">Suggested opener, from your shared answers</p>
-          <button class="opener-chip" id="openerChip"></button>
+          <p class="opener-label">Openers from your shared answers — or write your own real sentence</p>
+          <div id="openerChips"></div>
         </div>
         <form class="chat-form" id="chatForm">
           <input type="text" id="chatInput" placeholder="Write a real first sentence…" autocomplete="off" maxlength="240" aria-label="Your message">
-          <button type="submit" class="btn btn-primary btn-send" aria-label="Send message">Send</button>
+          <button type="submit" class="chat-send" aria-label="Send message">&#10148;</button>
         </form>
       </section>
 
@@ -220,23 +343,46 @@
   </section>
 
   <!-- ============ PLUS ============ -->
-  <section class="section section-alt" id="plus">
+  <section class="section section-blush" id="plus">
     <p class="eyebrow reveal">Serenly Plus</p>
     <h2 class="reveal">One tier. No coins. No games.</h2>
-    <p class="section-sub reveal">Serenly is free to match and to talk. Plus sells depth and trust — never attention, never swipes.</p>
-    <div class="pricing reveal">
-      <div class="price-card">
-        <h3>Serenly Plus</h3>
-        <p class="price"><span>$39</span> / month</p>
+    <p class="section-sub reveal">Serenly is free to match and to talk. Plus sells depth and trust — never attention, never swipes. Offered after your first match, never during sign-up.</p>
+    <div class="plans reveal">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="plan-price"><span>$0</span></p>
+        <ul class="check-list">
+          <li>Daily batch of considered matches</li>
+          <li>Explained match percentages</li>
+          <li>Verified-before-chat messaging</li>
+          <li>Starter + Core question rings</li>
+        </ul>
+        <a class="btn btn-outline btn-block" href="#demo">Start free</a>
+      </div>
+      <div class="plan">
+        <h3>Plus · Monthly</h3>
+        <p class="plan-price"><span>$39</span> / month</p>
         <ul class="check-list">
           <li>Full 47-trait breakdown of every match</li>
           <li>Verified-only discovery pool</li>
-          <li>Unlimited &ldquo;Go deeper&rdquo; compatibility analysis</li>
-          <li>See exactly which trait or prompt someone liked</li>
-          <li>Read receipts off by default — privacy is premium</li>
+          <li>Unlimited &ldquo;Go deeper&rdquo; analysis</li>
+          <li>See which trait or prompt someone liked</li>
+          <li>Read receipts off by default</li>
         </ul>
-        <a class="btn btn-primary btn-block" href="#demo">See it in the demo</a>
-        <p class="price-note">Offered after your first match, never during sign-up.</p>
+        <a class="btn btn-dark btn-block" href="#demo">Continue · $39</a>
+      </div>
+      <div class="plan plan-featured">
+        <span class="plan-badge">Best value · Save 38%</span>
+        <h3>Plus · Annual</h3>
+        <p class="plan-price"><span>$24</span> / month</p>
+        <ul class="check-list">
+          <li>Everything in Plus Monthly</li>
+          <li>Full 47-trait breakdown of every match</li>
+          <li>Verified-only discovery pool</li>
+          <li>Unlimited &ldquo;Go deeper&rdquo; analysis</li>
+          <li>Priority in the verified pool</li>
+        </ul>
+        <a class="btn btn-dark btn-block" href="#demo">Continue · $288/year</a>
       </div>
     </div>
   </section>
@@ -272,7 +418,7 @@
       </details>
       <details class="faq-item reveal">
         <summary>How much does Serenly cost?</summary>
-        <p>Matching and messaging are free. Serenly Plus is one optional tier at $39 a month for full trait breakdowns, a verified-only pool and deeper analysis. There are no coins, boosts or pay-per-swipe mechanics.</p>
+        <p>Matching and messaging are free. Serenly Plus is one optional tier — $39 a month, or $24 a month billed annually — for full trait breakdowns, a verified-only pool and deeper analysis. There are no coins, boosts or pay-per-swipe mechanics.</p>
       </details>
     </div>
   </section>
