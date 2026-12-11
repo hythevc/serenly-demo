@@ -121,12 +121,23 @@
   $("splashSignin").addEventListener("click", function () { showScreen("screen-phone"); });
 
   /* ---------- phone ---------- */
+  /* UK display format: +44 drops the trunk 0, then 4-3-3 grouping
+     (07123456789 -> "+44 7123 456789"). Tolerates a typed +44 / 44 prefix. */
+  function formatUKNumber(raw) {
+    var digits = String(raw).replace(/\D/g, "");
+    var national = digits;
+    if (digits.indexOf("44") === 0 && digits.length > 10) national = digits.slice(2);
+    else if (digits.charAt(0) === "0") national = digits.slice(1);
+    if (!national) return "+44";
+    var grouped = national.length > 4 ? national.slice(0, 4) + " " + national.slice(4) : national;
+    return "+44 " + grouped;
+  }
   var phoneInput = $("phoneInput"), phoneNext = $("phoneNext");
   phoneInput.addEventListener("input", function () {
     phoneNext.disabled = phoneInput.value.replace(/\D/g, "").length < 7;
   });
   phoneNext.addEventListener("click", function () {
-    $("codeSentTo").textContent = "+44 " + phoneInput.value.trim();
+    $("codeSentTo").textContent = formatUKNumber(phoneInput.value);
     showScreen("screen-code");
     startResendTimer();
     var first = document.querySelector(".code-box");
@@ -338,6 +349,7 @@
   /* trait bars are spring-driven (Figma quiz spec: sweep from CURRENT value,
      .spring(response: 0.48, dampingFraction: 1.0) — converted house spring) */
   var barSprings = {};
+  var traitRows = {};
   function answeredCount() { return picks.filter(Boolean).length; }
   function accuracy() { return Math.min(92, 38 + answeredCount() * 9); }
   function traitPct(name) { return clamp(Math.round(scores[name]), 0, 98); }
@@ -349,6 +361,7 @@
       row.className = "trait-row";
       row.innerHTML = "<span>" + name + "</span><div class='meter'><i></i></div><b>0</b>";
       traitBars.appendChild(row);
+      traitRows[name] = row;
       var fill = row.querySelector("i"), num = row.querySelector("b");
       var spring = springValue([traitPct(name)], function (v) {
         fill.style.width = v[0] + "%";
@@ -394,6 +407,10 @@
     });
     if (!topTrait) return;
     deltaChip.textContent = "+" + topVal + " " + topTrait;
+    /* anchor the badge to the gaining trait's own row (CSS positions it in
+       the gap above that row, clear of the bar) */
+    var hostRow = traitRows[topTrait];
+    if (hostRow) hostRow.appendChild(deltaChip);
     deltaChip.hidden = false;
     clearTimeout(chipTimer);
     if (motionOK()) {
