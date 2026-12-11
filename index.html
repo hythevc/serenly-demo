@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Serenly: Personality Dating App — Serious Relationships, No Ghosting</title>
 <meta name="description" content="Serenly is a personality dating app that matches on 2,005 questions and 47 traits, explains every match percentage, verifies everyone before chat, and bans ghosting by design. Serious relationships. No 'hey'.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235C2447'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23FAF5F1'/%3E%3C/svg%3E">
 </head>
@@ -51,7 +49,7 @@
         <div class="hp-frame">
           <p class="hp-title">Today's batch</p>
           <div class="hp-photo">
-            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=760&auto=format&fit=crop" alt="" loading="lazy">
+            <img src="assets/img/maya-hero.jpg" alt="" loading="lazy">
             <span class="hp-pill">&#9829; Maya liked your Depth answers</span>
             <div class="hp-nameplate">
               <p class="hp-meta">Runners London &middot; 2.1 mi away</p>
@@ -69,9 +67,9 @@
     </div>
   </section>
 
-  <!-- ============ PHOTO BAND (Figma 11, pass 1) ============ -->
+  <!-- ============ PHOTO BAND (Figma 11, phase 2: sunset couple) ============ -->
   <section class="photo-band" aria-label="A Serenly couple">
-    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1800&auto=format&fit=crop" alt="A couple forming a heart with their hands at sunset" loading="lazy">
+    <img src="assets/img/landing-band.jpg" alt="A couple embracing at sunset, the sun flaring between them" loading="lazy">
     <div class="photo-band-scrim"></div>
     <figure class="photo-band-quote reveal">
       <blockquote>&ldquo;We matched on paper first. Then in person.&rdquo;</blockquote>
@@ -137,7 +135,7 @@
   <section class="section" id="demo">
     <p class="eyebrow reveal">Live concept demo</p>
     <h2 class="reveal">Try the first four minutes</h2>
-    <p class="section-sub reveal">The real Serenly flow, compressed: sign-up, starter quiz, photos, your first explained match, discovery with the league lens, verification, first conversation. Sample profiles, fictional data — the interactions are real. Drag Maya's photo sideways in discovery.</p>
+    <p class="section-sub reveal">The real Serenly flow, compressed: sign-up, starter quiz, photos, your first explained match, discovery with the league lens, verification, first conversation. Sample profiles, fictional data — the interactions are real. Drag a photo sideways in discovery.</p>
 
     <div class="phone reveal" id="phone">
       <div class="phone-status" aria-hidden="true"><span>9:41</span><span class="ps-icons"><i></i><i></i><i></i></span></div>
@@ -211,7 +209,7 @@
         </div>
         <div class="quiz-stage" id="quizStage">
           <h3 class="serif-h quiz-q" id="quizQuestion"></h3>
-          <div class="opt-list" id="quizOptions"></div>
+          <div class="opt-list" id="quizOptions" role="radiogroup" aria-label="Answers"></div>
         </div>
         <div class="trait-card">
           <div class="accuracy-head"><span>Match accuracy</span><strong id="accPct">38%</strong></div>
@@ -254,11 +252,11 @@
           <h3 class="serif-h center">Your first match is ready</h3>
           <p class="body-copy center">Most apps make you wait days. Serenly's engine found yours after six questions — and it will keep sharpening for the first 48 hours.</p>
           <div class="finale-card">
-            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=760&auto=format&fit=crop" alt="Maya" loading="lazy">
+            <img src="assets/img/maya-hero.jpg" alt="Maya" loading="lazy">
             <span class="attribution-pill">&#9829; Maya liked your Depth answers</span>
             <div class="disc-nameplate">
               <p class="disc-meta">Runners London &middot; 2.1 mi away</p>
-              <p class="disc-name">Maya, 29 <span class="verified-badge">&#10003; Verified</span></p>
+              <p class="disc-name">Maya, 29 <span class="verified-badge">&#10003;</span></p>
             </div>
           </div>
           <div class="why-card light">
@@ -275,7 +273,7 @@
         </div>
       </section>
 
-      <!-- Screen 06/14: Discovery — full-bleed + prompts + league lens (Figma 06, 14) -->
+      <!-- Screen 06/06b/06c/14: Discovery — full-bleed + prompts + league lens (Figma 06, 14) -->
       <section class="screen" id="screen-discovery" aria-label="Discovery">
         <div class="scr-top">
           <h3 class="batch-title">Today's batch</h3>
@@ -290,7 +288,7 @@
             <span class="daily-count" id="dailyCount">Refreshes in 07:42:18</span>
           </button>
           <div class="disc-cardwrap" id="discCard">
-            <img class="disc-img" id="discImgMaya" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=900&auto=format&fit=crop" alt="Maya" draggable="false">
+            <img class="disc-img" id="discImg" src="assets/img/maya-hero.jpg" alt="Maya" draggable="false">
             <div class="disc-art" id="discArtJonas" hidden>
               <svg viewBox="0 0 300 380" role="img" aria-label="Illustrated portrait of Jonas" preserveAspectRatio="xMidYMid slice">
                 <defs>
@@ -307,7 +305,7 @@
             <span class="attribution-pill" id="discAttribution">&#9829; Maya liked your Depth answers</span>
             <div class="disc-nameplate">
               <p class="disc-meta" id="discMeta">Runners London &middot; 2.1 mi away</p>
-              <p class="disc-name"><span id="discName">Maya, 29</span> <span class="verified-badge">&#10003; Verified</span></p>
+              <p class="disc-name"><span id="discName">Maya, 29</span> <span class="verified-badge">&#10003;</span></p>
             </div>
           </div>
           <div class="common-card">
@@ -322,43 +320,33 @@
         </div>
         <div class="toast" id="discToast" role="status"></div>
         <div class="action-row">
-          <button class="act act-rewind" id="btnRewind" aria-label="Rewind">&#8634;</button>
-          <button class="act act-pass" id="btnPass" aria-label="Pass">&#10005;</button>
-          <button class="act act-star" id="btnStar" aria-label="Super like">&#9733;</button>
-          <button class="act act-like" id="btnLike" aria-label="Like"><span class="like-ring" aria-hidden="true"></span><span class="like-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="like-heart">&#10084;</span></button>
-          <button class="act act-bolt" id="btnBolt" aria-label="Boost">&#9889;</button>
+          <button class="act act-rewind" id="btnRewind" aria-label="Rewind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></svg></button>
+          <button class="act act-pass" id="btnPass" aria-label="Pass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+          <button class="act act-star" id="btnStar" aria-label="Super like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L12 16.3 6.9 19l1.1-5.6L3.8 9.5l5.7-.7z"/></svg></button>
+          <button class="act act-like" id="btnLike" aria-label="Like"><span class="like-ring" aria-hidden="true"></span><span class="like-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="like-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9z"/></svg></button>
+          <button class="act act-bolt" id="btnBolt" aria-label="Boost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5H11L9.8 21.5l8.7-11H12z"/></svg></button>
         </div>
       </section>
 
-      <!-- Screen 15: Profile — leagues & verified work/education (Figma 15) -->
-      <section class="screen" id="screen-profile" aria-label="Maya's profile">
+      <!-- Screen 15: Profile — leagues, photos & verified work/education (Figma 15) -->
+      <section class="screen" id="screen-profile" aria-label="Profile">
         <div class="scr-top">
           <button class="icon-btn" id="profileBack" aria-label="Back">&#8249;</button>
           <span class="counter-pill">Profile</span>
         </div>
         <div class="profile-scroll">
           <div class="profile-photo">
-            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=900&auto=format&fit=crop" alt="Maya" loading="lazy">
-            <span class="attribution-pill center-pill">Photos connected from Instagram</span>
+            <img id="profileImg" src="assets/img/maya-hero.jpg" alt="Maya" loading="lazy">
+            <span class="attribution-pill center-pill" id="profilePhotoNote">Photos connected from Instagram</span>
           </div>
-          <h3 class="profile-name">Maya, 29 <span class="verified-badge">&#10003;</span></h3>
-          <p class="profile-meta">London &middot; 2.1 mi away &middot; Runners London</p>
+          <h3 class="profile-name"><span id="profileName">Maya, 29</span> <span class="verified-badge">&#10003;</span></h3>
+          <p class="profile-meta" id="profileMeta">London &middot; 2.1 mi away &middot; Runners London</p>
           <p class="lens-label">Her leagues</p>
-          <div class="common-chips profile-leagues">
-            <span>Runners</span><span>Wine</span><span>Readers</span><span>Yoga</span>
-          </div>
-          <p class="lens-label">Work &amp; education</p>
-          <div class="info-card">
-            <p class="info-label">Work</p>
-            <p class="info-main">Product Designer <span class="verified-chip">&#10003; Verified via LinkedIn</span></p>
-            <p class="info-sub">Fintech &middot; London</p>
-          </div>
-          <div class="info-card">
-            <p class="info-label">Education</p>
-            <p class="info-main">BA (Hons) Design <span class="verified-chip">&#10003; Verified via LinkedIn</span></p>
-            <p class="info-sub">Central Saint Martins</p>
-          </div>
-          <p class="consent-note">Maya connected LinkedIn and Instagram herself. Serenly imports only what members choose to share — nothing is scraped, nothing is guessed.</p>
+          <div class="common-chips profile-leagues" id="profileLeagues"></div>
+          <p class="lens-label">Her photos</p>
+          <div class="profile-photos" id="profilePhotos"></div>
+          <p class="profile-photos-note" id="profilePhotosNote"></p>
+          <div id="profileInfo"></div>
           <p class="identity-row"><span class="verified-badge">&#10003;</span> Identity verified — face matched to her photos</p>
         </div>
         <div class="cta-dock">
@@ -366,7 +354,7 @@
         </div>
       </section>
 
-      <!-- Screen 13: Daily Most Compatible (Figma 13) -->
+      <!-- Screen 13: Daily Most Compatible (Figma 13 — Elena, phase 2) -->
       <section class="screen" id="screen-daily" aria-label="Daily Most Compatible">
         <div class="scr-top">
           <button class="icon-btn" id="dailyBack" aria-label="Back">&#8249;</button>
@@ -376,34 +364,34 @@
           <p class="eyebrow center">Daily Most Compatible</p>
           <h3 class="serif-h center">One pick. The day's best fit.</h3>
           <div class="finale-card">
-            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=760&auto=format&fit=crop" alt="Maya" loading="lazy">
-            <span class="score-pill">94%</span>
+            <img src="assets/img/elena-hero.jpg" alt="Elena" loading="lazy">
+            <span class="score-pill">92%</span>
             <div class="disc-nameplate">
-              <p class="disc-meta">Runners London &middot; 2.1 mi away</p>
-              <p class="disc-name">Maya, 29 <span class="verified-badge">&#10003; Verified</span></p>
+              <p class="disc-meta">Yoga &middot; North London &middot; 3.8 mi away</p>
+              <p class="disc-name">Elena, 31 <span class="verified-badge">&#10003;</span></p>
             </div>
           </div>
           <div class="why-card light">
             <h4>Why her, why today</h4>
-            <p class="why-line">Your Depth answers converged this week — you both picked &ldquo;tell me the long version&rdquo; three times. She is active now, verified, and in your Runners lens.</p>
-            <p class="segment-line"><i></i>Both in Runners &middot; 94% on traits</p>
+            <p class="why-line">Your Calm answers converged this week — you both picked &ldquo;no rush, I'm here&rdquo; three times. She is verified, in your Yoga lens, and she answered the full starter set: 196 shared questions behind today's pick.</p>
+            <p class="segment-line"><i></i>Both in Yoga &middot; 92% on traits</p>
           </div>
         </div>
         <div class="cta-dock">
-          <button class="btn btn-dark btn-block" id="dailySayHello">Ask Maya about slow Sundays</button>
+          <button class="btn btn-dark btn-block" id="dailySayHello">Ask Elena about sunrise starts</button>
           <button class="btn btn-text btn-block" id="dailyLater">Back to the batch</button>
         </div>
       </section>
 
-      <!-- Screen 07: Match celebration — explained (Figma 07 + match celebration spec) -->
+      <!-- Screen 07 / 07b: Match celebration — explained (Figma 07 + 07b, match spec) -->
       <section class="screen screen-match" id="screen-match" aria-label="It's a match">
         <div class="match-scroll">
           <p class="match-kicker">Serenly match</p>
           <h3 class="match-h">It's a match!</h3>
           <div class="match-portraits" aria-hidden="true">
-            <img class="mp mp-you" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop" alt="">
-            <img class="mp mp-them" id="matchPhoto" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300&auto=format&fit=crop" alt="">
-            <span class="mp mp-letter" id="matchInit" hidden>M</span>
+            <img class="mp mp-you" id="matchYou" src="assets/img/you.jpg" alt="">
+            <img class="mp mp-them" id="matchPhoto" src="assets/img/maya-hero.jpg" alt="">
+            <span class="mp mp-letter" id="matchInit" hidden>J</span>
           </div>
           <p class="match-names" id="matchName">You and Maya</p>
           <p class="match-pct"><strong id="matchPct">0%</strong><span id="matchBased">based on 212 shared questions</span></p>
@@ -463,7 +451,7 @@
       <section class="screen" id="screen-chat" aria-label="Chat">
         <div class="chat-top">
           <button class="icon-btn" id="chatBack" aria-label="Back">&#8249;</button>
-          <img class="chat-avatar" id="chatAvatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=160&auto=format&fit=crop" alt="">
+          <img class="chat-avatar" id="chatAvatar" src="assets/img/maya-hero.jpg" alt="">
           <div>
             <p class="chat-name"><span id="chatName">Maya</span> <span class="verified-badge">&#10003; Verified</span></p>
             <p class="chat-sub" id="chatSub">94% match &middot; based on 212 shared questions</p>
@@ -494,19 +482,19 @@
             <button class="icon-btn" id="sheetClose" aria-label="Close">&#10005;</button>
           </div>
           <p class="body-copy">Free to match and to talk. Plus sells depth and trust — never attention, never swipes. Offered after your first match, never during sign-up.</p>
-          <div class="sheet-plans" id="sheetPlans">
+          <div class="sheet-plans" id="sheetPlans" role="radiogroup" aria-label="Choose a plan">
             <div class="plan-ring" id="planRing" aria-hidden="true"></div>
-            <button class="plan-card" type="button" data-plan="free">
+            <button class="plan-card" type="button" data-plan="free" role="radio" aria-checked="false">
               <span class="plan-top"><span class="plan-name">Free</span><span class="radio-ui" aria-hidden="true"></span></span>
               <span class="plan-price"><strong>£0</strong></span>
               <span class="plan-feats">Daily batch of considered matches &middot; Explained match percentages &middot; Verified-before-chat messaging</span>
             </button>
-            <button class="plan-card" type="button" data-plan="monthly">
+            <button class="plan-card" type="button" data-plan="monthly" role="radio" aria-checked="false">
               <span class="plan-top"><span class="plan-name">Plus · Monthly</span><span class="radio-ui" aria-hidden="true"></span></span>
               <span class="plan-price"><strong>£39</strong> / month</span>
               <span class="plan-feats">Full 47-trait breakdown of every match &middot; Verified-only discovery pool &middot; Unlimited &ldquo;Go deeper&rdquo; analysis</span>
             </button>
-            <button class="plan-card selected" type="button" data-plan="annual">
+            <button class="plan-card selected" type="button" data-plan="annual" role="radio" aria-checked="true">
               <span class="plan-badge">Best value · Save 38%</span>
               <span class="plan-top"><span class="plan-name">Plus · Annual</span><span class="radio-ui" aria-hidden="true"></span></span>
               <span class="plan-price"><strong>£24</strong> / month</span>
@@ -528,7 +516,10 @@
   <section class="section" id="leagues">
     <p class="eyebrow reveal">Leagues &amp; chapters</p>
     <h2 class="reveal">Shared miles, not just shared traits</h2>
-    <p class="section-sub reveal">Leagues are a lens on the same pool — Runners, Padel, Gym, Yoga, Wine, Readers, Series. Membership surfaces people first; it never walls anyone off. Where a league gets dense, it becomes a local chapter.</p>
+    <p class="section-sub reveal">Leagues are a lens on the same pool — membership surfaces people first; it never walls anyone off. Where a league gets dense, it becomes a local chapter with real-world meetups.</p>
+    <div class="league-row reveal" aria-label="Serenly leagues">
+      <span>Runners</span><span>Padel</span><span>Gym</span><span>Yoga</span><span>Wine</span><span>Readers</span><span>Series</span><span>Foodies</span>
+    </div>
     <div class="chapter-card reveal">
       <div class="chapter-head">
         <p class="chapter-eyebrow">League chapter</p>
@@ -539,7 +530,7 @@
       <div class="chapter-body">
         <div class="chapter-members">
           <span class="avatar-stack">
-            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=120&auto=format&fit=crop" alt="Maya" loading="lazy">
+            <img src="assets/img/maya-hero.jpg" alt="Maya" loading="lazy">
             <span class="avatar-init">J</span><span class="avatar-init alt">A</span><span class="avatar-init alt2">S</span>
           </span>
           <p>Maya and 38 people you've been matched with are in.</p>
@@ -549,7 +540,7 @@
           <p class="event-meta">Sun 8:30 &middot; 10 km &middot; All paces welcome &middot; 12 going &middot; Maya is going</p>
         </div>
         <button class="btn btn-dark" id="chapterJoin" type="button">Join Runners London</button>
-        <p class="chapter-note">Chapters open city by city, where the league is dense enough to be real. Chapter members still match with everyone — leagues stay a lens.</p>
+        <p class="chapter-note">Chapters open city by city, where the league is dense enough to be real. Chapter members still match with everyone — leagues stay a lens. Foodies is next: market crawls and supper clubs, starting where the league is densest.</p>
       </div>
     </div>
   </section>
@@ -638,7 +629,7 @@
 <footer class="site-footer">
   <p class="footer-logo"><span class="logo-mark sm" aria-hidden="true"></span> Serenly</p>
   <p>Serenly: Personality Dating App. Serious relationships. No ghosting.</p>
-  <p class="footer-fine">Working brand name for a concept demonstration. All profiles and data shown are fictional.</p>
+  <p class="footer-fine">Working brand name for a concept demonstration. All profiles and data shown are fictional. Photography: Unsplash (free licence). Type: Fraunces &amp; Inter, self-hosted.</p>
 </footer>
 
 <script src="app.js"></script>

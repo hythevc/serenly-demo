@@ -1,10 +1,17 @@
-/* Serenly v3 concept demo — vanilla JS. Fictional sample data throughout.
-   Coded from Figma "Serenly — App & Web Design" (passes 1-3) — no design invention.
-   Flow: splash → phone → code → quiz → photos → first-match finale → discovery
-   (league lens, prompt scroll) → profile / daily → match → verify → chat.
-   Motion per the Figma motion-spec panels (springs 170/26, 140/22, 180/28),
-   with reference implementations adapted from UI Moments (MIT, guanmo-ai/ui-moments):
-   its analytic damped spring + rubber-band + drag arbitration (interaction.mjs),
+/* Serenly v4 concept demo — vanilla JS. Fictional sample data throughout.
+   Coded from Figma "Serenly — App & Web Design" (parity rebuild + phase 2, 11 Dec 2026):
+   frames 01-16 + 06b/06c/07b, tokens bound in the file, photography per the
+   art-direction board (all imagery self-hosted under assets/img — F2).
+   Flow: splash → phone → code → quiz → PHOTOS → first-match finale → discovery
+   (Maya / Elena / Sofia / Jonas, league lens, prompt scroll) → profile / daily →
+   match (07 Maya, 07b Daniel & Sofia) → verify → chat.
+   v4 fixes from the e2e feedback log: F1 photo stage routed into the flow;
+   F2 fonts + photos self-hosted; F3 code error persists until the user acts.
+   Motion per the Figma 60fps-format spec panels (quiz reward spring response .48
+   ζ1.0; discovery drag response .45 ζ0.9, rubber-band 0.35 past 140pt; match
+   photos response .53 ζ0.93; paywall sheet response .47 ζ1.0), with reference
+   implementations adapted from UI Moments (MIT, guanmo-ai/ui-moments): its
+   analytic damped spring + rubber-band + drag arbitration (interaction.mjs),
    Like Burst (actions), Code Shake (actions), Plan Picker (inputs). */
 (function () {
   "use strict";
@@ -13,6 +20,7 @@
   function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
   var RM = window.matchMedia("(prefers-reduced-motion: reduce)");
   function motionOK() { return !RM.matches; }
+  var IMG = "assets/img/";
 
   /* ---------- spring engine (adapted from UI Moments interaction.mjs, MIT) ----------
      Analytic damped spring: samples from the CURRENT value, inherits velocity,
@@ -83,6 +91,7 @@
     });
     if (id === "screen-splash" && !splashPlayed) { splashPlayed = true; playSplash(); }
     if (id === "screen-match") playMatchChoreo();
+    if (!showScreen.seen) { showScreen.seen = true; return; } /* never yank the page on first load — the hero comes first */
     var phone = $("phone");
     var y = phone.getBoundingClientRect().top + window.pageYOffset - 70;
     if (Math.abs(window.pageYOffset - y) > 40) {
@@ -90,7 +99,7 @@
     }
   }
 
-  /* ---------- splash entrance (Figma spec 11:141: motif bars sweep, stagger 80ms, spring family) ---------- */
+  /* ---------- splash entrance (Figma spec: motif bars sweep, stagger 80ms, spring family) ---------- */
   function playSplash() {
     document.querySelectorAll(".motif-bar").forEach(function (bar, i) {
       var target = parseFloat(bar.getAttribute("data-w")) || 0;
@@ -125,7 +134,9 @@
   });
   $("phoneBack").addEventListener("click", function () { showScreen("screen-splash"); });
 
-  /* ---------- code (Figma 03 state set + Code Shake, UI Moments) ---------- */
+  /* ---------- code (Figma 03 state set + Code Shake, UI Moments) ----------
+     F3: the error state PERSISTS — message, digits and red boxes stay until
+     the user edits a digit or resends. Nothing self-erases. */
   var codeBoxes = Array.prototype.slice.call(document.querySelectorAll(".code-box"));
   var codeNext = $("codeNext"), codeCounter = $("codeCounter"),
       codeRow = $("codeBoxes"), codeMsg = $("codeMsg");
@@ -136,6 +147,10 @@
     var n = codeCount();
     codeCounter.textContent = "Next " + n + "/6";
     codeNext.disabled = n < 6 || codeState === "error" || codeState === "success";
+    codeBoxes.forEach(function (b) {
+      if (codeState === "error") b.setAttribute("aria-invalid", "true");
+      else b.removeAttribute("aria-invalid");
+    });
   }
   function setCodeState(state, msg) {
     codeState = state;
@@ -172,14 +187,29 @@
     refreshCode();
   }
   codeBoxes.forEach(function (box, i) {
+    /* OTP pattern: focusing a box selects its digit, so typing replaces it
+       (a full maxlength=1 box otherwise swallows the keystroke silently) */
+    box.addEventListener("focus", function () { box.select(); });
     box.addEventListener("input", function () {
       var digits = box.value.replace(/\D/g, "");
       box.value = "";
-      if (!digits) { refreshCode(); return; }
+      if (!digits) {
+        /* deleting a digit also counts as acting on the error (F3) */
+        if (codeState === "error") setCodeState("", "");
+        refreshCode();
+        return;
+      }
       fillCode(i, digits.slice(0, codeBoxes.length - i));
     });
     box.addEventListener("keydown", function (e) {
-      if (e.key === "Backspace" && !box.value && i > 0) { codeBoxes[i - 1].value = ""; codeBoxes[i - 1].focus(); refreshCode(); }
+      if (e.key === "Backspace") {
+        /* handled manually: deterministic in every browser, and it is the
+           gesture that dismisses a persistent error (F3) */
+        e.preventDefault();
+        if (codeState === "error") setCodeState("", "");
+        if (box.value) { box.value = ""; refreshCode(); }
+        else if (i > 0) { codeBoxes[i - 1].value = ""; codeBoxes[i - 1].focus(); refreshCode(); }
+      }
       if (e.key === "ArrowLeft" && i > 0) codeBoxes[i - 1].focus();
       if (e.key === "ArrowRight" && i < codeBoxes.length - 1) codeBoxes[i + 1].focus();
     });
@@ -192,7 +222,7 @@
   codeNext.addEventListener("click", function () {
     var value = codeBoxes.map(function (b) { return b.value; }).join("");
     if (value === "000000") {
-      /* Code Shake (UI Moments): wrong code shakes and clears */
+      /* Code Shake (UI Moments) — then the error STAYS (F3) */
       setCodeState("error", "That code doesn't match. Check the text and try again.");
       if (motionOK()) {
         codeRow.animate([
@@ -201,11 +231,8 @@
           { transform: "translateX(4px)" }, { transform: "translateX(0)" }
         ], { duration: 420, easing: "ease-out" });
       }
-      setTimeout(function () {
-        codeBoxes.forEach(function (b) { b.value = ""; });
-        setCodeState("", "");
-        codeBoxes[0].focus();
-      }, 650);
+      codeBoxes[0].focus();
+      codeBoxes[0].select();
       return;
     }
     /* success state (Figma 03 success frame): boxes light up staggered, then through */
@@ -308,7 +335,8 @@
       accPct = $("accPct"), accBar = $("accBar"), accNote = $("accNote"),
       traitBars = $("traitBars"), deltaChip = $("deltaChip"), quizStage = $("quizStage");
 
-  /* trait bars are spring-driven (Figma quiz spec: sweep from CURRENT value, spring 170/26 family) */
+  /* trait bars are spring-driven (Figma quiz spec: sweep from CURRENT value,
+     .spring(response: 0.48, dampingFraction: 1.0) — converted house spring) */
   var barSprings = {};
   function answeredCount() { return picks.filter(Boolean).length; }
   function accuracy() { return Math.min(92, 38 + answeredCount() * 9); }
@@ -359,7 +387,7 @@
 
   var chipTimer = null;
   function showDeltaChip(opt) {
-    /* delta chip: top changed trait of the picked option, per Figma spec panel */
+    /* delta chip per Figma quiz spec: rise 8pt, fade 160ms, hold 900ms, out 240ms */
     var topTrait = null, topVal = -1;
     Object.keys(opt.add).forEach(function (k) {
       if (opt.add[k] > topVal) { topVal = opt.add[k]; topTrait = k; }
@@ -396,6 +424,8 @@
       var b = document.createElement("button");
       b.className = "opt" + (opt === currentPick ? " selected" : "");
       b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", opt === currentPick ? "true" : "false");
       b.innerHTML = "<span class='radio' aria-hidden='true'></span><span>" + opt.t + "</span>";
       /* Figma spec: respond on pointer-down, never on release */
       b.addEventListener("pointerdown", function () {
@@ -405,8 +435,12 @@
         currentPick = opt;
         picks[qIndex] = opt;
         applyAdd(opt.add, 1);
-        quizOpts.querySelectorAll(".opt").forEach(function (o) { o.classList.remove("selected"); });
+        quizOpts.querySelectorAll(".opt").forEach(function (o) {
+          o.classList.remove("selected");
+          o.setAttribute("aria-checked", "false");
+        });
         b.classList.add("selected");
+        b.setAttribute("aria-checked", "true");
         quizNext.disabled = false;
         refreshQuizMeta(accBefore);
         showDeltaChip(opt);
@@ -414,7 +448,7 @@
       quizOpts.appendChild(b);
     });
     quizNext.disabled = !currentPick;
-    quizNext.textContent = qIndex === QUESTIONS.length - 1 ? "See my first match" : "Next";
+    quizNext.textContent = qIndex === QUESTIONS.length - 1 ? "Add my photos" : "Next";
     if (slide && motionOK()) {
       quizStage.classList.remove("slide-in");
       void quizStage.offsetWidth;
@@ -426,11 +460,11 @@
   function quizAdvance() {
     qIndex++;
     if (qIndex < QUESTIONS.length) { renderQuestion(true); }
-    else { buildFinale(); showScreen("screen-finale"); }
+    else { showScreen("screen-photos"); } /* F1: photos follow the quiz — always */
   }
   quizNext.addEventListener("click", function () { if (currentPick) quizAdvance(); });
   $("quizSkip").addEventListener("click", function () {
-    /* Skip (Bumble pattern, Figma 04 pass 1): advance without scoring */
+    /* Skip (Bumble pattern, Figma 04): advance without scoring */
     if (currentPick) { applyAdd(currentPick.add, -1); picks[qIndex] = null; currentPick = null; }
     quizAdvance();
   });
@@ -446,13 +480,10 @@
     return clamp(Math.round(scores[name]) - (offset || 0), 72, 97);
   }
 
-  /* ---------- photos (Figma 05: empty / partial / complete coaching states) ---------- */
-  var TILE_GRADS = [
-    "linear-gradient(140deg,#C97B63,#8A4B6E)", "linear-gradient(140deg,#A98F68,#3E5C5A)",
-    "linear-gradient(140deg,#8A4B6E,#3A142C)", "linear-gradient(140deg,#D9A05B,#B5542D)",
-    "linear-gradient(140deg,#5B7A99,#2E4057)", "linear-gradient(140deg,#7A9E7E,#3E5C48)"
-  ];
-  var FACE_SVG = "<svg class='tile-face' viewBox='0 0 60 60' aria-hidden='true'><circle cx='30' cy='24' r='11' fill='rgba(255,248,243,.9)'/><path d='M8 56c3-13 12-19 22-19s19 6 22 19z' fill='rgba(255,248,243,.9)'/></svg>";
+  /* ---------- photos (Figma 05: empty / partial / complete coaching states) ----------
+     Filled tiles carry the real demo set (the art-direction board's Maya set),
+     exactly as frame 05 shows them — no gradient stand-ins. */
+  var TILE_PHOTOS = ["maya-hero.jpg", "maya-running.jpg", "maya-food.jpg", "maya-travel.jpg", "maya-social.jpg", "maya-yoga.jpg"];
   var photoGrid = $("photoGrid"), photosNext = $("photosNext"),
       photosCounter = $("photosCounter"), photosHint = $("photosHint"),
       photosPraise = $("photosPraise"), photosCoach = $("photosCoach");
@@ -485,13 +516,12 @@
       tile.addEventListener("click", function () {
         if (tile.classList.contains("filled")) {
           tile.classList.remove("filled");
-          tile.style.background = "";
           tile.innerHTML = "<span class='tile-num'>" + (idx + 1) + "</span>+";
           filledCount--;
         } else {
           tile.classList.add("filled");
-          tile.style.background = TILE_GRADS[idx];
-          tile.innerHTML = "<span class='tile-num'>" + (idx + 1) + "</span>" + FACE_SVG + "<span class='tile-tick'>&#10003;</span>";
+          tile.innerHTML = "<span class='tile-num'>" + (idx + 1) + "</span><img src='" + IMG + TILE_PHOTOS[idx] +
+            "' alt=''><span class='tile-tick'>&#10003;</span>";
           filledCount++;
         }
         refreshPhotos();
@@ -503,15 +533,18 @@
   $("photosBack").addEventListener("click", function () { showScreen("screen-quiz"); });
   refreshPhotos();
 
-  /* ---------- people / discovery ---------- */
-  var MAYA_IMG = "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=900&auto=format&fit=crop";
+  /* ---------- people / discovery (Figma 06 Maya, 06b Elena, 06c Sofia, Jonas) ---------- */
   var PEOPLE = [
     {
       key: "maya", name: "Maya", age: 29, initial: "M",
       meta: "Runners London · 2.1 mi away",
-      pct: 94, shared: 212, photo: true,
+      profileMeta: "London · 2.1 mi away · Runners London",
+      pct: 94, shared: 212, photo: "maya-hero.jpg",
+      photos: ["maya-hero.jpg", "maya-running.jpg", "maya-food.jpg", "maya-travel.jpg", "maya-social.jpg", "maya-yoga.jpg"],
       attribution: "&#9829; Maya liked your Depth answers",
+      likedTrait: "Depth",
       leagues: ["Runners", "Wine", "Readers", "Yoga"],
+      primaryLeague: "Runners",
       common: ["Warmth", "Depth", "Slow Sundays"],
       prompts: [
         { label: "My answers say…", text: "…that I plan trips like quests and still cancel everything for a really good book." },
@@ -530,11 +563,71 @@
       reply: "Okay, that is already the best first message I have had on any app. The long version: three weeks, one broken-down car, and a village wedding we were not invited to but somehow catered. Your turn — and no short version allowed."
     },
     {
+      key: "elena", name: "Elena", age: 31, initial: "E",
+      meta: "Yoga · North London · 3.8 mi away",
+      profileMeta: "North London · 3.8 mi away · Yoga teacher",
+      pct: 92, shared: 196, photo: "elena-hero.jpg",
+      photos: ["elena-hero.jpg", "elena-gym.jpg", "elena-food.jpg", "elena-social.jpg", "elena-travel.jpg", "elena-tennis.jpg"],
+      attribution: "&#9829; Elena liked your Calm answers",
+      likedTrait: "Calm",
+      leagues: ["Yoga", "Gym", "Readers"],
+      primaryLeague: "Yoga",
+      common: ["Calm", "Depth", "Early mornings"],
+      prompts: [
+        { label: "My answers say…", text: "…that I am up before the city and completely unreachable after 9pm." },
+        { label: "A perfect morning", text: "Sunrise practice, market flowers, coffee I did not have to queue for." },
+        { label: "Green flags I look for", text: "Steady. Says the quiet thing out loud. Owns a houseplant and it is alive." }
+      ],
+      watchouts: {
+        Warmth: "Elena warms slowly and stays. The first weeks are quiet, not cold.",
+        Depth: "Elena thinks before she speaks — silence from her is processing, not distance.",
+        Ambition: "Elena guards her mornings fiercely. Ambition that respects 6am wins her.",
+        Play: "Elena's humour is dry and lands late. Give it a beat.",
+        Calm: "You both run calm — lovely, until nobody books anything. Alternate who plans."
+      },
+      openerCta: "Ask Elena about sunrise starts",
+      context: "You matched on <strong>Calm</strong> — you both picked &ldquo;no rush, I'm here&rdquo;.",
+      reply: "That is a properly good first message. Sunrise starts: up at five, practice as the light comes in, then the market before the crowds. Tell me yours — the long version, obviously."
+    },
+    {
+      key: "sofia", name: "Sofia", age: 28, initial: "S",
+      meta: "Foodies · East London · 1.6 mi away",
+      profileMeta: "East London · 1.6 mi away · Food writer",
+      pct: 89, shared: 164, photo: "sofia-hero.jpg",
+      /* the honest set from the art-direction board: 3 of 6 exist — never faked */
+      photos: ["sofia-hero.jpg", "sofia-running.jpg", "sofia-food.jpg"],
+      photosNote: "3 of 6 photos — Sofia is still adding hers.",
+      attribution: "&#9829; Sofia liked your Play answers",
+      likedTrait: "Play",
+      leagues: ["Foodies", "Runners"],
+      primaryLeague: "Foodies",
+      common: ["Play", "Warmth", "Street food"],
+      prompts: [
+        { label: "My answers say…", text: "…that I plan holidays around markets and have a ranked list of London bakeries." },
+        { label: "Two truths and a lie", text: "I review restaurants for a living, I have eaten breakfast in 14 countries, I can fold a dumpling in four seconds." },
+        { label: "The way to my heart", text: "Take me somewhere with no menu translations and a queue of locals." }
+      ],
+      watchouts: {
+        Warmth: "Sofia feeds people as a love language. You will be fed. Accept gracefully.",
+        Depth: "Sofia goes deep through taste, not talk — cook with her and the conversation comes.",
+        Ambition: "Sofia books the restaurant six weeks out. Spontaneity needs a reservation.",
+        Play: "Sofia rates everything out of ten, including dates. It is affectionate. Mostly.",
+        Calm: "Sofia's calendar is a tasting menu. Your calm will need to keep up at weekends."
+      },
+      openerCta: "Ask Sofia about the market crawl",
+      context: "You matched on <strong>Play</strong> — you both chose &ldquo;laughter, every time&rdquo;.",
+      reply: "Finally, someone who leads with food. The market crawl: four markets, one rule — never eat the first thing you see. It has never once survived contact with the first market. Your turn."
+    },
+    {
       key: "jonas", name: "Jonas", age: 31, initial: "J",
       meta: "Hampstead · 3.4 mi away",
-      pct: 87, shared: 168, photo: false,
+      profileMeta: "Hampstead · 3.4 mi away",
+      pct: 87, shared: 168, photo: null,
+      photos: [],
       attribution: "&#9829; Jonas liked your Calm answers",
+      likedTrait: "Calm",
       leagues: ["Gym", "Series"],
+      primaryLeague: null,
       common: ["Calm", "Depth", "Night trains"],
       prompts: [
         { label: "My answers say…", text: "…that Sunday is for markets, long lunches and absolutely no spreadsheets." },
@@ -553,6 +646,10 @@
       reply: "Ha — fair. The long version involves a night train and a stranger's wedding playlist. Ask me anything; I answer in full sentences."
     }
   ];
+  function personByKey(key) {
+    for (var i = 0; i < PEOPLE.length; i++) if (PEOPLE[i].key === key) return PEOPLE[i];
+    return PEOPLE[0];
+  }
 
   var personIndex = 0, lastPersonIndex = -1, currentPerson = PEOPLE[0];
   var selectedLeague = "All";
@@ -566,17 +663,20 @@
   }
 
   /* ---------- leagues (Figma 14: lens, never a partition) ---------- */
-  var LEAGUES = ["All", "Runners", "Padel", "Gym", "Yoga", "Wine", "Readers", "Series"];
+  var LEAGUES = ["All", "Runners", "Padel", "Gym", "Yoga", "Wine", "Readers", "Series", "Foodies"];
   var leagueChipsEl = $("leagueChips"), lensCopy = $("lensCopy");
   LEAGUES.forEach(function (league) {
     var b = document.createElement("button");
     b.type = "button";
     b.className = "league-chip" + (league === "All" ? " is-on" : "");
+    b.setAttribute("aria-pressed", league === "All" ? "true" : "false");
     b.textContent = league;
     b.addEventListener("click", function () {
       selectedLeague = league;
       leagueChipsEl.querySelectorAll(".league-chip").forEach(function (c) {
-        c.classList.toggle("is-on", c.textContent === league);
+        var on = c.textContent === league;
+        c.classList.toggle("is-on", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
       });
       lensCopy.textContent = league === "All"
         ? "League is a lens — you still match with everyone."
@@ -586,9 +686,11 @@
     leagueChipsEl.appendChild(b);
   });
   function segmentText(p) {
-    var shared = p.leagues.filter(function (l) { return selectedLeague === "All" ? p.key === "maya" && l === "Runners" : l === selectedLeague; });
-    if (!shared.length) return "";
-    return "Both in " + shared[0] + " · " + p.pct + "% on traits";
+    if (selectedLeague !== "All") {
+      return p.leagues.indexOf(selectedLeague) !== -1
+        ? "Both in " + selectedLeague + " · " + p.pct + "% on traits" : "";
+    }
+    return p.primaryLeague ? "Both in " + p.primaryLeague + " · " + p.pct + "% on traits" : "";
   }
   function renderSegmentLine() {
     var txt = segmentText(currentPerson);
@@ -598,15 +700,16 @@
 
   function renderPerson(p) {
     currentPerson = p;
-    $("discImgMaya").hidden = !p.photo;
-    $("discArtJonas").hidden = p.photo;
-    if (p.photo) $("discImgMaya").src = MAYA_IMG;
+    var img = $("discImg");
+    img.hidden = !p.photo;
+    $("discArtJonas").hidden = !!p.photo;
+    if (p.photo) { img.src = IMG + p.photo; img.alt = p.name; }
     $("discAttribution").innerHTML = p.attribution;
     $("discName").textContent = p.name + ", " + p.age;
     $("discMeta").textContent = p.meta;
     $("commonPct").textContent = p.pct + "%";
     $("commonBased").textContent = "Based on " + p.shared + " shared questions";
-    $("viewProfile").style.display = p.key === "maya" ? "" : "none";
+    $("viewProfile").textContent = "View " + p.name + "'s profile — leagues, photos & more";
     var chips = $("commonChips");
     chips.innerHTML = "";
     p.common.forEach(function (c) {
@@ -625,7 +728,8 @@
     p.prompts.forEach(function (pr) {
       var d = document.createElement("div");
       d.className = "prompt-card";
-      d.innerHTML = "<p class='p-label'>" + pr.label + "</p><p class='p-text'>" + pr.text + "</p>" +
+      d.innerHTML = "<p class='p-eyebrow'>" + p.name + " answered in the quiz</p>" +
+        "<p class='p-label'>" + pr.label + "</p><p class='p-text'>" + pr.text + "</p>" +
         "<div class='p-actions'><button class='p-act' type='button' aria-label='Like this prompt'>&#10084;</button>" +
         "<button class='p-act' type='button' aria-label='Comment on this prompt'>&#9998;</button>" +
         "<span class='p-note'>Likes with a comment get roughly twice the replies</span></div>";
@@ -645,12 +749,13 @@
     renderPerson(PEOPLE[personIndex]);
   }
 
-  /* ---------- discovery card drag (UI Moments gestures: bindDrag arbitration,
-       springValue release, rubberBand edges — adapted to the card) ---------- */
+  /* ---------- discovery card drag (Figma discovery-drag spec: 1:1 tracking,
+       tilt = dx/18 clamped ±10°, overlays across the first 110pt, rubber-band
+       0.35 past 140pt, fling inherits velocity, spring response .45 ζ0.9) ---------- */
   var cardEl = $("discCard");
   var cardX = springValue([0], function (v) {
     var x = v[0];
-    cardEl.style.transform = "translateX(" + x + "px) rotate(" + clamp(x * 0.055, -14, 14) + "deg)";
+    cardEl.style.transform = "translateX(" + x + "px) rotate(" + clamp(x / 18, -10, 10) + "deg)";
   });
   (function bindCardDrag() {
     var startX = 0, startY = 0, dragging = false, decided = false, samples = [];
@@ -673,8 +778,7 @@
       }
       samples.push({ x: e.clientX, t: e.timeStamp });
       while (samples.length > 2 && e.timeStamp - samples[1].t >= 100) samples.shift();
-      var w = cardEl.offsetWidth;
-      cardX.set([rubberBand(dx, -w * 0.92, w * 0.92, 30)]);
+      cardX.set([rubberBand(dx, -140, 140, 140)]);
     });
     function endDrag(e, released) {
       if (!dragging) return;
@@ -734,7 +838,8 @@
     toast("Boosts are attention for sale. Serenly doesn't sell it — your traits do the work.");
   });
 
-  /* Like Burst (UI Moments, actions): heart squash-rebound + ring + sparks */
+  /* Like Burst (UI Moments, actions): heart squash-rebound + ring + sparks.
+     Lives on the Like press only — the match screen itself stays restrained. */
   function likeBurst() {
     if (!motionOK()) return;
     var btn = $("btnLike");
@@ -773,7 +878,7 @@
   $("finaleSayHello").addEventListener("click", function () { startConversation(PEOPLE[0], "screen-finale"); });
   $("finaleBatch").addEventListener("click", function () { showScreen("screen-discovery"); });
 
-  /* ---------- daily most compatible (Figma 13) ---------- */
+  /* ---------- daily most compatible (Figma 13 — Elena, phase 2) ---------- */
   function dailyCountdown() {
     var now = new Date();
     var end = new Date(now); end.setHours(24, 0, 0, 0);
@@ -789,38 +894,107 @@
   $("dailyBanner").addEventListener("click", function () { showScreen("screen-daily"); });
   $("dailyBack").addEventListener("click", function () { showScreen("screen-discovery"); });
   $("dailyLater").addEventListener("click", function () { showScreen("screen-discovery"); });
-  $("dailySayHello").addEventListener("click", function () { startConversation(PEOPLE[0], "screen-daily"); });
+  $("dailySayHello").addEventListener("click", function () { startConversation(personByKey("elena"), "screen-daily"); });
 
-  /* ---------- profile (Figma 15) ---------- */
-  $("viewProfile").addEventListener("click", function () { showScreen("screen-profile"); });
+  /* ---------- profile (Figma 15, data-driven; Sofia's grid shows only her real 3) ---------- */
+  var profilePerson = PEOPLE[0];
+  function renderProfile(p) {
+    profilePerson = p;
+    var img = $("profileImg");
+    if (p.photo) { img.src = IMG + p.photo; img.alt = p.name; img.hidden = false; }
+    else { img.hidden = true; }
+    $("profilePhotoNote").textContent = p.key === "maya" ? "Photos connected from Instagram" : "Photos " + p.name + " chose to share";
+    $("profileName").textContent = p.name + ", " + p.age;
+    $("profileMeta").textContent = p.profileMeta;
+    var leagues = $("profileLeagues");
+    leagues.innerHTML = "";
+    p.leagues.forEach(function (l) {
+      var s = document.createElement("span");
+      s.textContent = l;
+      leagues.appendChild(s);
+    });
+    var strip = $("profilePhotos");
+    strip.innerHTML = "";
+    p.photos.forEach(function (src) {
+      var im = document.createElement("img");
+      im.src = IMG + src;
+      im.alt = "";
+      im.loading = "lazy";
+      strip.appendChild(im);
+    });
+    $("profilePhotosNote").textContent = p.photosNote ||
+      (p.photos.length ? p.photos.length + " of 6 photos — every one face-checked." : "No photos yet — " + p.name + " is still adding his.");
+    var info = $("profileInfo");
+    if (p.key === "maya") {
+      info.innerHTML =
+        "<p class='lens-label'>Work &amp; education</p>" +
+        "<div class='info-card'><p class='info-label'>Work</p>" +
+        "<p class='info-main'>Product Designer <span class='verified-chip'>&#10003; Verified via LinkedIn</span></p>" +
+        "<p class='info-sub'>Fintech &middot; London</p></div>" +
+        "<div class='info-card'><p class='info-label'>Education</p>" +
+        "<p class='info-main'>BA (Hons) Design <span class='verified-chip'>&#10003; Verified via LinkedIn</span></p>" +
+        "<p class='info-sub'>Central Saint Martins</p></div>" +
+        "<p class='consent-note'>Maya connected LinkedIn and Instagram herself. Serenly imports only what members choose to share — nothing is scraped, nothing is guessed.</p>";
+    } else {
+      info.innerHTML =
+        "<div class='info-card'><p class='info-label'>About</p>" +
+        "<p class='info-main'>" + p.profileMeta + "</p>" +
+        "<p class='info-sub'>Verified identity — face matched to her photos. Work and education appear here when a member connects LinkedIn, exactly as Maya did.</p></div>";
+    }
+    $("profileSayHello").textContent = p.openerCta;
+    document.querySelector(".profile-scroll").scrollTop = 0;
+  }
+  $("viewProfile").addEventListener("click", function () { renderProfile(currentPerson); showScreen("screen-profile"); });
   $("profileBack").addEventListener("click", function () { showScreen("screen-discovery"); });
-  $("profileSayHello").addEventListener("click", function () { startConversation(PEOPLE[0], "screen-profile"); });
+  $("profileSayHello").addEventListener("click", function () { startConversation(profilePerson, "screen-profile"); });
 
-  /* ---------- match celebration (Figma 07 + match spec panel) ---------- */
+  /* ---------- match celebration (Figma 07 + 07b + match spec panel) ----------
+     Maya/Jonas/Elena match as "You and X". Sofia's frame IS 07b — Daniel & Sofia,
+     91% on 178 shared questions, fixed trait values, the exact watch-out line. */
   var matchedPerson = PEOPLE[0];
+  var matchFixed = null; /* frame-07b values when set */
   function buildMatch(p) {
     matchedPerson = p;
     var ranked = sortedTraits();
     var top = ranked.slice(0, 3);
     var lowest = ranked[ranked.length - 1];
-    var photo = $("matchPhoto"), letter = $("matchInit");
-    if (p.photo) { photo.hidden = false; letter.hidden = true; photo.src = MAYA_IMG; }
-    else { photo.hidden = true; letter.hidden = false; letter.textContent = p.initial; }
-    $("matchName").textContent = "You and " + p.name;
-    $("matchBased").textContent = "match · based on " + p.shared + " shared questions · accuracy " + accuracy() + "%";
+    var photo = $("matchPhoto"), letter = $("matchInit"), youImg = $("matchYou");
+    matchFixed = null;
+    if (p.key === "sofia") {
+      /* Figma 07b, verbatim */
+      matchFixed = { pct: 91, shared: 178, traits: [91, 86, 83] };
+      youImg.hidden = false;
+      youImg.src = IMG + "daniel.jpg";
+      photo.hidden = false; letter.hidden = true;
+      photo.src = IMG + p.photo;
+      $("matchName").textContent = "Daniel and Sofia";
+      $("matchBased").textContent = "match · based on 178 shared questions";
+      $("watchOut").innerHTML = "<strong>Watch-out:</strong> she books; he wings it.";
+      $("matchSegment").style.display = "";
+      $("matchSegmentText").textContent = "Both in Foodies · 91% on traits";
+      $("matchAttribution").textContent = "Sofia liked your Play answers — she will see yours too.";
+    } else {
+      youImg.hidden = false;
+      youImg.src = IMG + "you.jpg";
+      if (p.photo) { photo.hidden = false; letter.hidden = true; photo.src = IMG + p.photo; }
+      else { photo.hidden = true; letter.hidden = false; letter.textContent = p.initial; }
+      $("matchName").textContent = "You and " + p.name;
+      $("matchBased").textContent = "match · based on " + p.shared + " shared questions · accuracy " + accuracy() + "%";
+      $("watchOut").innerHTML = "<strong>Watch-out:</strong> " + p.watchouts[lowest];
+      var seg = segmentText(p) || (p.key === "maya" ? "Both in Runners · 94% on traits" : "");
+      $("matchSegment").style.display = seg ? "" : "none";
+      if (seg) $("matchSegmentText").textContent = seg;
+      $("matchAttribution").textContent = p.name + " liked your " + p.likedTrait + " answers — she will see yours too.";
+    }
     var ul = $("whyList");
     ul.innerHTML = "";
     top.forEach(function (name, i) {
       var li = document.createElement("li");
-      li.innerHTML = "<span>" + name + " — you answer alike</span><b class='match-bar-num' data-pct='" +
-        alignPct(name, i * 4 + (p.key === "jonas" ? 6 : 0)) + "'>0%</b>";
+      var val = matchFixed ? matchFixed.traits[i]
+        : alignPct(name, i * 4 + (p.key === "jonas" ? 6 : 0));
+      li.innerHTML = "<span>" + name + " — you answer alike</span><b class='match-bar-num' data-pct='" + val + "'>0%</b>";
       ul.appendChild(li);
     });
-    $("watchOut").innerHTML = "<strong>Watch-out:</strong> " + p.watchouts[lowest];
-    var seg = segmentText(p) || (p.key === "maya" ? "Both in Runners · 94% on traits" : "");
-    $("matchSegment").style.display = seg ? "" : "none";
-    if (seg) $("matchSegmentText").textContent = seg;
-    $("matchAttribution").textContent = p.name + " liked your " + sortedTraits()[1] + " answers — she will see yours too.";
     $("matchSayHello").textContent = p.openerCta;
     $("verifyWho").textContent = p.name;
     var mp = $("matchPrompts");
@@ -828,23 +1002,25 @@
     p.prompts.forEach(function (pr) {
       var d = document.createElement("div");
       d.className = "prompt-card";
-      d.innerHTML = "<p class='p-label'>" + pr.label + "</p><p class='p-text'>" + pr.text + "</p>";
+      d.innerHTML = "<p class='p-eyebrow'>" + p.name + " answered in the quiz</p>" +
+        "<p class='p-label'>" + pr.label + "</p><p class='p-text'>" + pr.text + "</p>";
       mp.appendChild(d);
     });
   }
 
-  var matchPlayed = false;
   function playMatchChoreo() {
-    /* Figma match spec: portraits scale .92→1 (spring 140/22 family) → % counts 0→94
-       over 700ms → evidence rows stagger 70ms → watch-out LAST → CTA breathes once. */
+    /* Figma match spec (60fps format): portraits spring in (response .53, ζ0.93)
+       → % counts 0→pct over 700ms → evidence rows stagger 70ms → watch-out LAST
+       → CTA breathes once. No confetti. Restraint is the brand. */
     var p = matchedPerson;
     var portraits = document.querySelector(".match-portraits");
     var pctEl = $("matchPct");
     var rows = Array.prototype.slice.call(document.querySelectorAll("#whyList li"));
     var watch = $("watchOut");
     var cta = $("matchSayHello");
+    var target = matchFixed ? matchFixed.pct : p.pct;
     if (!motionOK()) {
-      pctEl.textContent = p.pct + "%";
+      pctEl.textContent = target + "%";
       rows.forEach(function (li) {
         var b = li.querySelector(".match-bar-num");
         b.textContent = b.getAttribute("data-pct") + "%";
@@ -854,7 +1030,7 @@
     portraits.animate([
       { transform: "scale(.92)", opacity: 0.4 }, { transform: "scale(1)", opacity: 1 }
     ], { duration: 550, easing: "cubic-bezier(.2,.9,.3,1.15)" });
-    countUp(pctEl, 0, p.pct, 700);
+    countUp(pctEl, 0, target, 700);
     rows.forEach(function (li, i) {
       li.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
         { duration: 380, delay: 250 + i * 70, easing: "ease-out", fill: "backwards" });
@@ -865,7 +1041,6 @@
     watch.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: settle + 200, fill: "backwards" });
     setTimeout(function () { cta.classList.add("breathe"); }, settle + 350);
     setTimeout(function () { cta.classList.remove("breathe"); }, settle + 1100);
-    matchPlayed = true;
   }
 
   $("matchKeep").addEventListener("click", function () { showScreen("screen-discovery"); });
@@ -897,7 +1072,9 @@
   function selectPlan(key, animate) {
     selectedPlan = key;
     sheet.querySelectorAll(".plan-card").forEach(function (c) {
-      c.classList.toggle("selected", c.getAttribute("data-plan") === key);
+      var on = c.getAttribute("data-plan") === key;
+      c.classList.toggle("selected", on);
+      c.setAttribute("aria-checked", on ? "true" : "false");
     });
     placePlanRing(animate);
     /* CTA total cross-fades on plan change (spec: no rolling numbers) */
@@ -1001,7 +1178,7 @@
   function openChat() {
     var p = matchedPerson;
     var avatar = $("chatAvatar");
-    if (p.photo) { avatar.src = MAYA_IMG.replace("w=900", "w=160"); avatar.style.visibility = "visible"; }
+    if (p.photo) { avatar.src = IMG + p.photo; avatar.style.visibility = "visible"; }
     else { avatar.style.visibility = "hidden"; }
     $("chatName").textContent = p.name;
     $("chatSub").textContent = p.pct + "% match · based on " + p.shared + " shared questions";
