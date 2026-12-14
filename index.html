@@ -22,7 +22,18 @@
     <a href="#plus">Serenly Plus</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a class="btn btn-dark btn-small" href="#demo">Try the demo</a>
+  <a class="btn btn-dark btn-small header-cta" href="#demo">Try the demo</a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
+    <a href="#how">How it works</a>
+    <a href="#match">Explained matches</a>
+    <a href="#leagues">Leagues</a>
+    <a href="#plus">Serenly Plus</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-dark btn-block" href="#demo">Try the live demo</a>
+  </nav>
 </header>
 
 <main id="top">
@@ -31,9 +42,8 @@
   <section class="hero">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow reveal">Personality-first dating &middot; Verified &middot; No ghosting</p>
         <h1 class="reveal">Dating that knows you<br><em>before</em> it shows you.</h1>
-        <p class="hero-sub reveal">Serenly matches on who you actually are — a 2,005-question personality engine, 47 measured traits, and a match percentage that explains itself. Built for serious relationships, not swiping.</p>
+        <p class="hero-sub reveal">Serenly matches on who you actually are: a 2,005-question personality engine, 47 measured traits, and a match percentage that explains itself. Built for serious relationships, not swiping.</p>
         <div class="hero-cta reveal">
           <a class="btn btn-dark btn-large" href="#demo">Try the live demo</a>
           <a class="btn btn-outline btn-large" href="#how">How it works</a>
@@ -67,77 +77,122 @@
     </div>
   </section>
 
-  <!-- ============ PHOTO BAND (Figma 11, phase 2: sunset couple) ============ -->
+  <!-- ============ PHOTO BAND (v5: bento photo mosaic, 21st.dev Bento Gallery pattern) ============ -->
   <section class="photo-band" aria-label="The Serenly idea, illustrated">
-    <img src="assets/img/landing-band.jpg" alt="A couple embracing at sunset, the sun flaring between them">
-    <div class="photo-band-scrim"></div>
-    <figure class="photo-band-quote reveal">
-      <blockquote>Match on paper first — then meet in person.</blockquote>
-      <figcaption>The Serenly idea, illustrated — the couple pictured are models, not members.</figcaption>
+    <figure class="pb-tile pb-anchor">
+      <img src="assets/img/landing-band.jpg" alt="A couple embracing at sunset, the sun flaring between them">
+      <div class="photo-band-scrim"></div>
+      <div class="photo-band-quote">
+        <blockquote>Match on paper first, then meet in person.</blockquote>
+        <figcaption>The Serenly idea, illustrated. The couple pictured are models, not members.</figcaption>
+      </div>
     </figure>
+    <div class="pb-tile pb-tall"><img src="assets/img/elena-tennis.jpg" alt="Elena's league life: a tennis serve on a clay court, from her sample profile photos" loading="lazy"></div>
+    <div class="pb-tile"><img src="assets/img/maya-yoga.jpg" alt="Maya's league life: a yoga pose at sunset by the sea, from her sample profile photos" loading="lazy"></div>
+    <div class="pb-tile"><img src="assets/img/sofia-food.jpg" alt="Sofia's league life: shared dishes on a table, from her sample profile photos" loading="lazy"></div>
   </section>
 
-  <!-- ============ HOW IT WORKS ============ -->
+  <!-- ============ HOW IT WORKS (v5: shadcn Tabs step switcher) ============ -->
   <section class="section" id="how">
-    <p class="eyebrow reveal">How it works</p>
-    <h2 class="reveal">Depth, metered intelligently</h2>
-    <p class="section-sub reveal">A 2,000-question engine sounds like homework. Serenly meters it like the best onboarding in the category: one question per screen, and every answer visibly sharpens your matches while you take it.</p>
-    <div class="cards">
-      <article class="card reveal">
-        <div class="card-num">01</div>
-        <h3>The Starter Quiz</h3>
-        <p>Six questions to start, about 25 to your first match. Every answer moves your trait bars and raises your match accuracy on screen — the quiz pays you back as you take it.</p>
+    <div class="how-head">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps, in order</h2>
+      </div>
+      <p class="section-sub">A 2,005-question bank sounds like homework. Serenly meters it the way the best onboarding in the category does: one question per screen, and every answer visibly sharpens your matches while you take it.</p>
+    </div>
+    <div class="how-tabs">
+      <div class="how-tablist" role="tablist" aria-label="How Serenly works, step by step">
+        <button class="how-tab is-on" role="tab" id="howtab-1" aria-selected="true" aria-controls="howpanel-1" data-howtab="0" type="button"><span class="how-tab-num">01</span> Answer</button>
+        <button class="how-tab" role="tab" id="howtab-2" aria-selected="false" aria-controls="howpanel-2" data-howtab="1" type="button" tabindex="-1"><span class="how-tab-num">02</span> Match</button>
+        <button class="how-tab" role="tab" id="howtab-3" aria-selected="false" aria-controls="howpanel-3" data-howtab="2" type="button" tabindex="-1"><span class="how-tab-num">03</span> Meet</button>
+      </div>
+      <article class="how-panel" role="tabpanel" id="howpanel-1" aria-labelledby="howtab-1">
+        <div class="how-panel-copy">
+          <p class="how-counter">Step 1 of 3</p>
+          <h3>Answer questions, six to start</h3>
+          <p>Six questions in the starter quiz, about 25 to your first match. Every answer moves your trait bars and raises your match accuracy on screen, so the quiz pays you back as you take it. The full bank holds 2,005 questions across 47 traits, and depth stays voluntary: extra questions arrive as a daily question, never as a gate.</p>
+        </div>
+        <div class="how-visual" aria-hidden="true">
+          <p class="how-visual-label">Starter quiz, as it appears in the demo</p>
+          <p class="how-visual-q">A perfect Sunday is mostly&hellip;</p>
+          <p class="how-visual-opt is-picked"><span class="how-visual-dot"></span>Slow, with people I love</p>
+          <p class="how-visual-opt"><span class="how-visual-dot"></span>Planned down to the coffee</p>
+          <div class="mv-row"><span>Warmth</span><div class="mv-bar"><i style="--w:72%"></i></div></div>
+          <div class="mv-row"><span>Depth</span><div class="mv-bar"><i style="--w:58%"></i></div></div>
+          <p class="how-visual-note">Match accuracy rises as you answer: 38% and climbing.</p>
+        </div>
       </article>
-      <article class="card reveal">
-        <div class="card-num">02</div>
-        <h3>Matches that explain themselves</h3>
-        <p>No bare percentages. Every match shows the traits you share, the one difference worth knowing about, and how many questions the score is based on.</p>
+      <article class="how-panel" role="tabpanel" id="howpanel-2" aria-labelledby="howtab-2" hidden>
+        <div class="how-panel-copy">
+          <p class="how-counter">Step 2 of 3</p>
+          <h3>Get matches that explain themselves</h3>
+          <p>No bare percentages. Every match shows the traits you share, the one difference worth knowing about, and how many questions the score is based on. Everyone in your batch has verified with a live selfie matched to their photos, so the badge is the price of the conversation, for everyone.</p>
+        </div>
+        <div class="how-visual" aria-hidden="true">
+          <p class="how-visual-label">Explained match, as it appears in the demo</p>
+          <div class="mv-head"><span class="mv-pct">94%</span><span class="mv-label">based on 212 shared questions</span></div>
+          <div class="common-chips"><span>Warmth</span><span>Depth</span><span>Slow Sundays</span></div>
+          <div class="mv-row"><span>Warmth</span><div class="mv-bar"><i style="--w:92%"></i></div></div>
+          <div class="mv-row"><span>Depth</span><div class="mv-bar"><i style="--w:88%"></i></div></div>
+          <p class="how-visual-note">Watch-out: you plan; she improvises. Decide who books dinner.</p>
+        </div>
       </article>
-      <article class="card reveal">
-        <div class="card-num">03</div>
-        <h3>Verified before chat</h3>
-        <p>Everyone verifies with a live selfie matched to their photos before a first message can be sent. The badge is the price of the conversation — for everyone.</p>
-      </article>
-      <article class="card reveal">
-        <div class="card-num">04</div>
-        <h3>Anti-ghosting by design</h3>
-        <p>A finite daily batch of considered matches, conversations that open on what you share, and a first message that must be a real sentence. Silence is a design flaw here, not a feature.</p>
+      <article class="how-panel" role="tabpanel" id="howpanel-3" aria-labelledby="howtab-3" hidden>
+        <div class="how-panel-copy">
+          <p class="how-counter">Step 3 of 3</p>
+          <h3>Open with a real message</h3>
+          <p>A finite daily batch of considered matches, conversations that open on what you share, and a first message that must be a real sentence. Zero &ldquo;hey&rdquo; openers, ever. Silence is treated as a design flaw here, not a feature.</p>
+        </div>
+        <div class="how-visual" aria-hidden="true">
+          <p class="how-visual-label">First conversation, as it appears in the demo</p>
+          <p class="how-visual-context">You matched on <strong>Warmth</strong>: you both chose &ldquo;tell me the long version&rdquo;.</p>
+          <p class="how-visual-bubble">Your slow Sundays answer made me smile. What does yours actually look like?</p>
+          <p class="how-visual-note">Openers come from your shared answers. No &ldquo;hey&rdquo;, ever.</p>
+        </div>
       </article>
     </div>
   </section>
 
-  <!-- ============ EXPLAINED MATCH ============ -->
+  <!-- ============ EXPLAINED MATCH (v5: common-ground card, Bumble pattern via Mobbin extraction) ============ -->
   <section class="section section-blush" id="match">
-    <div class="split">
-      <div class="reveal">
+    <div class="split split-match">
+      <figure class="match-photo">
+        <img src="assets/img/maya-running.jpg" alt="Maya's Runners photo from her sample Serenly profile: runners at dusk" loading="lazy">
+        <figcaption class="match-card">
+          <div class="mv-head"><span class="mv-pct">94%</span><span class="mv-label">match &middot; based on 212 shared questions</span></div>
+          <div class="common-chips match-chips"><span>Warmth</span><span>Depth</span><span>Slow Sundays</span></div>
+          <div class="mv-row"><span>Warmth</span><div class="mv-bar"><i style="--w:92%"></i></div></div>
+          <div class="mv-row"><span>Depth</span><div class="mv-bar"><i style="--w:88%"></i></div></div>
+          <div class="mv-row"><span>Calm</span><div class="mv-bar"><i style="--w:81%"></i></div></div>
+          <p class="segment-line mv-segment"><i></i>Both in Runners &middot; 94% on traits</p>
+          <p class="mv-watch"><strong>Watch-out:</strong> you plan; she improvises. Decide who books dinner.</p>
+        </figcaption>
+      </figure>
+      <div>
         <p class="eyebrow">Explained matches</p>
         <h2>A percentage with a reason</h2>
-        <p class="section-sub">Other apps hand you a number, or a four-letter label. Serenly's engine compares 47 traits across every question you have both answered, then tells you exactly why you match — and the one place you differ, so the first conversation starts somewhere real.</p>
+        <p class="section-sub">Other apps hand you a number, or a four-letter label. Serenly compares 47 traits across every question you have both answered, then tells you exactly why you match, and the one place you differ, so the first conversation starts somewhere real.</p>
         <ul class="check-list">
           <li>Top shared traits, ranked from your actual answers</li>
           <li>One honest watch-out on every profile</li>
           <li>Accuracy shown with every score: &ldquo;based on 212 shared questions&rdquo;</li>
           <li>Scores keep learning as you answer more</li>
         </ul>
-      </div>
-      <div class="match-visual reveal" aria-hidden="true">
-        <div class="mv-head"><span class="mv-pct">94%</span><span class="mv-label">match &middot; based on 212 shared questions</span></div>
-        <div class="mv-row"><span>Warmth</span><div class="mv-bar"><i style="--w:92%"></i></div></div>
-        <div class="mv-row"><span>Depth</span><div class="mv-bar"><i style="--w:88%"></i></div></div>
-        <div class="mv-row"><span>Calm</span><div class="mv-bar"><i style="--w:81%"></i></div></div>
-        <p class="segment-line mv-segment"><i></i>Both in Runners &middot; 94% on traits</p>
-        <p class="mv-watch"><strong>Watch-out:</strong> you plan; she improvises. Decide who books dinner.</p>
+        <p class="match-note">Maya is a sample profile with fictional data, shown to explain the format.</p>
       </div>
     </div>
   </section>
 
   <!-- ============ DEMO ============ -->
   <section class="section" id="demo">
-    <p class="eyebrow reveal">Live concept demo</p>
-    <h2 class="reveal">Try the first four minutes</h2>
-    <p class="section-sub reveal">The real Serenly flow, compressed: sign-up, starter quiz, photos, your first explained match, discovery with the league lens, verification, first conversation. Sample profiles, fictional data — the interactions are real. Drag a photo sideways in discovery.</p>
+    <p class="eyebrow">Live concept demo</p>
+    <h2>Try the first four minutes</h2>
+    <p class="section-sub">The real Serenly flow, compressed: sign-up, starter quiz, photos, your first explained match, discovery with the league lens, verification, first conversation. Sample profiles, fictional data. The interactions are real. Drag a photo sideways in discovery.</p>
+    <div class="demo-stage">
+      <div class="demo-stage-frame" aria-hidden="true"></div>
 
-    <div class="phone reveal" id="phone">
+    <div class="phone" id="phone">
       <div class="phone-status" aria-hidden="true"><span>9:41</span><span class="ps-icons"><i></i><i></i><i></i></span></div>
 
       <!-- Screen 01: Splash (Figma 01 + splash entrance spec) -->
@@ -509,47 +564,73 @@
       </div>
 
     </div>
-    <p class="demo-note reveal">Concept demo with fictional sample data. No real backend is connected yet.</p>
+    </div>
+    <p class="demo-note">Concept demo with fictional sample data. No real backend is connected yet.</p>
   </section>
 
-  <!-- ============ LEAGUES & CHAPTERS (Figma 16) ============ -->
+  <!-- ============ LEAGUES & CHAPTERS (v5: leagues as switchable lens, shadcn Tabs pattern) ============ -->
   <section class="section" id="leagues">
-    <p class="eyebrow reveal">Leagues &amp; chapters</p>
-    <h2 class="reveal">Shared miles, not just shared traits</h2>
-    <p class="section-sub reveal">Leagues are a lens on the same pool — membership surfaces people first; it never walls anyone off. Where a league gets dense, it becomes a local chapter with real-world meetups.</p>
-    <div class="league-row reveal" aria-label="Serenly leagues">
-      <span>Runners</span><span>Padel</span><span>Gym</span><span>Yoga</span><span>Wine</span><span>Readers</span><span>Series</span><span>Foodies</span>
+    <p class="eyebrow">Leagues and chapters</p>
+    <h2>Shared miles, not just shared traits</h2>
+    <p class="section-sub">Leagues are a lens on the same pool. Pick a lens and the sample profiles below reorder: people in that league surface first, and nobody disappears. Where a league gets dense, it becomes a local chapter with real-world meetups.</p>
+    <div class="lens-tabs" role="tablist" aria-label="Choose a league lens">
+      <button class="lens-tab is-on" role="tab" aria-selected="true" data-lens="All" type="button">All profiles</button>
+      <button class="lens-tab" role="tab" aria-selected="false" data-lens="Runners" type="button">Runners</button>
+      <button class="lens-tab" role="tab" aria-selected="false" data-lens="Yoga" type="button">Yoga</button>
+      <button class="lens-tab" role="tab" aria-selected="false" data-lens="Foodies" type="button">Foodies</button>
+      <button class="lens-tab" role="tab" aria-selected="false" data-lens="Readers" type="button">Readers</button>
     </div>
-    <div class="chapter-card reveal">
+    <p class="lens-status" id="lensStatus" role="status">No lens applied. All three sample profiles, in the order the daily batch served them.</p>
+    <div class="lens-profiles" id="lensProfiles">
+      <article class="lens-profile" data-leagues="Runners Wine Readers Yoga">
+        <img src="assets/img/maya-social.jpg" alt="Maya's social photo from her sample Serenly profile: friends watching a sunset together" loading="lazy">
+        <div class="lens-profile-body"><h3>Maya, 29</h3><p>Runners London &middot; 2.1 mi away</p><p class="lens-badges"><span>Runners</span><span>Wine</span><span>Readers</span><span>Yoga</span></p></div>
+      </article>
+      <article class="lens-profile" data-leagues="Yoga Gym Readers">
+        <img src="assets/img/elena-hero.jpg" alt="Elena, a sample Serenly profile" loading="lazy">
+        <div class="lens-profile-body"><h3>Elena, 31</h3><p>Yoga &middot; North London &middot; 3.8 mi away</p><p class="lens-badges"><span>Yoga</span><span>Gym</span><span>Readers</span></p></div>
+      </article>
+      <article class="lens-profile" data-leagues="Foodies Runners">
+        <img src="assets/img/sofia-hero.jpg" alt="Sofia, a sample Serenly profile" loading="lazy">
+        <div class="lens-profile-body"><h3>Sofia, 28</h3><p>Foodies &middot; East London &middot; 1.6 mi away</p><p class="lens-badges"><span>Foodies</span><span>Runners</span></p></div>
+      </article>
+    </div>
+    <p class="lens-note">Sample profiles with fictional data. Their leagues are the ones the demo itself uses.</p>
+    <div class="chapter-card">
       <div class="chapter-head">
-        <p class="chapter-eyebrow">League chapter · Example</p>
+        <p class="chapter-eyebrow">League chapter &middot; Example</p>
         <h3>Runners London</h3>
         <p class="chapter-promise">Sunday miles, then coffee. Matches optional, endorphins guaranteed.</p>
       </div>
       <div class="chapter-body">
         <div class="chapter-members">
           <span class="avatar-stack">
-            <img src="assets/img/maya-hero.jpg" alt="Maya" loading="lazy">
-            <span class="avatar-init">J</span><span class="avatar-init alt">A</span><span class="avatar-init alt2">S</span>
+            <img src="assets/img/maya-food.jpg" alt="Maya" loading="lazy">
+            <img src="assets/img/elena-gym.jpg" alt="Elena" loading="lazy">
+            <img src="assets/img/sofia-running.jpg" alt="Sofia" loading="lazy">
           </span>
           <p>People you have been matched with show up here first.</p>
         </div>
         <div class="event-card">
-          <p class="event-title">Sunday Long Run — Richmond Park</p>
+          <p class="event-title">Sunday Long Run, Richmond Park</p>
           <p class="event-meta">Sun 8:30 &middot; 10 km &middot; All paces welcome</p>
         </div>
         <button class="btn btn-dark" id="chapterJoin" type="button">Join Runners London</button>
-        <p class="chapter-note">Chapters open city by city, where the league is dense enough to be real. Chapter members still match with everyone — leagues stay a lens. Foodies is next: market crawls and supper clubs, starting where the league is densest.</p>
+        <p class="chapter-note">Chapters open city by city, where the league is dense enough to be real. Chapter members still match with everyone: leagues stay a lens. Foodies is next: market crawls and supper clubs, starting where the league is densest.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ PLUS (Figma 10, GBP) ============ -->
+  <!-- ============ PLUS (v5: billing toggle, annual total beside the monthly figure) ============ -->
   <section class="section section-blush" id="plus">
-    <p class="eyebrow reveal">Serenly Plus</p>
-    <h2 class="reveal">One tier. No coins. No games.</h2>
-    <p class="section-sub reveal">Serenly is free to match and to talk. Plus sells depth and trust — never attention, never swipes. Offered after your first match, never during sign-up.</p>
-    <div class="plans reveal">
+    <p class="eyebrow">Serenly Plus</p>
+    <h2>One tier. No coins. No games.</h2>
+    <p class="section-sub">Serenly is free to match and to talk. Plus sells depth and trust, never attention, never swipes. Offered after your first match, never during sign-up.</p>
+    <div class="billing-toggle" role="radiogroup" aria-label="Billing period for Serenly Plus">
+      <button class="billing-opt" role="radio" aria-checked="false" data-billing="monthly" type="button">Monthly</button>
+      <button class="billing-opt is-on" role="radio" aria-checked="true" data-billing="annual" type="button">Annual</button>
+    </div>
+    <div class="plans plans-two">
       <div class="plan">
         <h3>Free</h3>
         <p class="plan-price"><span>£0</span></p>
@@ -557,80 +638,98 @@
           <li>Daily batch of considered matches</li>
           <li>Explained match percentages</li>
           <li>Verified-before-chat messaging</li>
-          <li>Starter + Core question rings</li>
+          <li>Starter and Core question rings</li>
         </ul>
-        <a class="btn btn-outline btn-block" href="#demo">Start free</a>
-      </div>
-      <div class="plan">
-        <h3>Plus · Monthly</h3>
-        <p class="plan-price"><span>£39</span> / month</p>
-        <ul class="check-list">
-          <li>Full 47-trait breakdown of every match</li>
-          <li>Verified-only discovery pool</li>
-          <li>Unlimited &ldquo;Go deeper&rdquo; analysis</li>
-        </ul>
-        <a class="btn btn-dark btn-block" href="#demo">Continue · £39</a>
+        <a class="btn btn-outline btn-block" href="#demo">Start free in the demo</a>
       </div>
       <div class="plan plan-featured">
-        <span class="plan-badge">Best value · Save 38%</span>
-        <h3>Plus · Annual</h3>
-        <p class="plan-price"><span>£24</span> / month</p>
+        <span class="plan-badge" id="plusBadge">Best value &middot; Save 38%</span>
+        <h3>Serenly Plus</h3>
+        <p class="plan-price"><span id="plusPrice">£24</span> / month</p>
+        <p class="plan-billed" id="plusBilled">£288 a year, charged once.</p>
         <ul class="check-list">
           <li>Full 47-trait breakdown of every match</li>
           <li>Verified-only discovery pool</li>
           <li>Unlimited &ldquo;Go deeper&rdquo; analysis</li>
         </ul>
-        <p class="plan-billed">Billed £288/year</p>
-        <a class="btn btn-dark btn-block" href="#demo">Continue · £288/year</a>
+        <a class="btn btn-dark btn-block" id="plusCta" href="#demo">Continue in the demo: £288 a year</a>
       </div>
     </div>
-    <p class="reassurance reveal">Cancel anytime &middot; Restore purchases &middot; No attention sold, ever</p>
+    <p class="reassurance">Cancel anytime &middot; Restore purchases &middot; No attention sold, ever</p>
   </section>
 
   <!-- ============ FAQ ============ -->
   <section class="section" id="faq">
-    <p class="eyebrow reveal">Questions, answered plainly</p>
-    <h2 class="reveal">FAQ</h2>
+    <div class="faq-grid">
+    <div class="faq-intro">
+      <p class="eyebrow">Questions, answered plainly</p>
+      <h2>FAQ</h2>
+      <p class="section-sub">Short answers, in plain language. Anything else, the fastest route is the demo itself: four minutes shows more than a page of claims.</p>
+      <a class="btn btn-outline" href="#demo">Try the live demo</a>
+    </div>
     <div class="faq-list">
-      <details class="faq-item reveal">
+      <details class="faq-item">
         <summary>What is a personality dating app?</summary>
         <p>A personality dating app matches people on measured psychological traits and values instead of photos and swipes. Serenly uses a 2,005-question engine across 47 traits, so matches are based on compatibility evidence, not first impressions of a photo.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item">
         <summary>How does Serenly's matching work?</summary>
-        <p>You answer questions — six to start, more whenever you like. Serenly compares your trait profile with other members across the questions you have both answered, then shows a match percentage with the reasons behind it: your top shared traits and one honest difference.</p>
+        <p>You answer questions: six to start, more whenever you like. Serenly compares your trait profile with other members across the questions you have both answered, then shows a match percentage with the reasons behind it: your top shared traits and one honest difference.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item">
         <summary>How many questions do I have to answer?</summary>
         <p>Six in the starter quiz, about 25 to reach your first match. The full bank holds 2,005 questions, but depth is voluntary: extra questions arrive as a daily question and an optional deck, never as a gate.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item">
         <summary>Is Serenly a dating app for serious relationships?</summary>
         <p>Yes. Serenly is built only for people looking for a committed relationship. Intent is declared at sign-up, matches are rationed to a considered daily batch, and everyone is identity-verified before they can chat.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item">
         <summary>How does Serenly stop ghosting?</summary>
         <p>By design rather than by nagging: a finite daily match batch, conversations that open on a shared trait, a first message that must be a unique real sentence, and gentle closure prompts when a conversation ends. Members who repeatedly vanish lose visibility.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item">
         <summary>Do I have to verify my identity?</summary>
         <p>Only before chatting. Browsing and matching are open, but sending a first message requires a live selfie matched to your profile photos. Every member you can talk to has done the same.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item">
         <summary>How much does Serenly cost?</summary>
-        <p>Matching and messaging are free. Serenly Plus is one optional tier — £39 a month, or £24 a month billed annually at £288 — for full trait breakdowns, a verified-only pool and deeper analysis. There are no coins, boosts or pay-per-swipe mechanics.</p>
+        <p>Matching and messaging are free. Serenly Plus is one optional tier, £39 a month or £24 a month billed annually at £288, for full trait breakdowns, a verified-only pool and deeper analysis. There are no coins, boosts or pay-per-swipe mechanics.</p>
       </details>
+    </div>
     </div>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <p class="footer-logo"><span class="logo-mark sm" aria-hidden="true"></span> Serenly</p>
-  <p>Serenly: Personality Dating App. Serious relationships. No ghosting.</p>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <p class="footer-logo"><span class="logo-mark sm" aria-hidden="true"></span> Serenly</p>
+      <p>Serenly: Personality Dating App. Serious relationships. No ghosting.</p>
+    </div>
+    <nav class="footer-col" aria-label="Product">
+      <h3>Product</h3>
+      <a href="#how">How it works</a>
+      <a href="#match">Explained matches</a>
+      <a href="#leagues">Leagues</a>
+      <a href="#plus">Serenly Plus</a>
+    </nav>
+    <nav class="footer-col" aria-label="Help">
+      <h3>Help</h3>
+      <a href="#faq">FAQ</a>
+      <a href="#demo">Try the live demo</a>
+    </nav>
+    <div class="footer-col">
+      <h3>Legal</h3>
+      <p>Privacy and terms pages arrive with the real product launch. This concept site takes no sign-ups and no payments.</p>
+    </div>
+  </div>
+  <p class="footer-wordmark" aria-hidden="true">Serenly</p>
   <p class="footer-fine">Working brand name for a concept demonstration. All profiles and data shown are fictional. Photography: Unsplash (free licence). Type: Fraunces &amp; Inter, self-hosted.</p>
 </footer>
 
 <script src="app.js"></script>
+<script src="landing.js"></script>
 </body>
 </html>
